@@ -1,9 +1,28 @@
-# Shannon Mitchell 2026 Campaign — Reference Document
+# Shannon Mitchell 2026 — Reference Document
 
-Compiled research and source material for the re-election website of **Shannon Mitchell**, Public School Board Trustee for **Niagara Falls** with the **District School Board of Niagara (DSBN)**.
+Compiled research and source material for the website of **Shannon Mitchell**, Public School Board Trustee for **Niagara Falls** with the **District School Board of Niagara (DSBN)**.
 
 **Website domain:** [shannonmitchellfortrustee.com](https://shannonmitchellfortrustee.com)  
-**Last updated:** September 2026
+**Last updated:** November 2026 (post-election thank-you uplift)
+
+---
+
+## 2026 election result
+
+**Election day:** Monday, October 26, 2026  
+**Contest:** District School Board of Niagara Trustee (Niagara Falls) — 2 to be elected, 5 candidates  
+**Source:** [City of Niagara Falls election results](https://niagarafalls.ca/city-government/elections/election-results/)
+
+| Candidate | Votes | Share | Outcome |
+|-----------|------:|------:|---------|
+| **Shannon Mitchell** | **9,475** | **35.03%** | **Elected (1st)** |
+| Todd Bright | 5,866 | 21.69% | Elected (2nd) |
+| Helga Campbell | 5,744 | 21.24% | — |
+| Zach Maves | 4,433 | 16.39% | — |
+| Ravneet Girn | 1,528 | 5.65% | — |
+
+**Total votes in race:** 27,046  
+Citywide turnout: 34.25% (27,518 cards cast / 80,349 registered voters)
 
 ---
 
@@ -15,8 +34,8 @@ Compiled research and source material for the re-election website of **Shannon M
 | **Office** | Public School Board Trustee |
 | **Board** | District School Board of Niagara (DSBN) |
 | **Ward / area** | Niagara Falls |
-| **Status** | Incumbent — seeking re-election |
-| **Tenure** | Eight years as DSBN Trustee (as of 2026 campaign materials) |
+| **Status** | **Re-elected October 26, 2026** (first place) |
+| **Tenure** | Eight years as DSBN Trustee entering the 2026 campaign; continuing into a new term |
 | **Background** | Born and raised in Niagara Falls; mother; community advocate; champion for public education |
 
 ### Short bio (from campaign materials)
@@ -95,12 +114,19 @@ Loaded via [Google Fonts](https://fonts.google.com/specimen/Roboto).
 
 ## Campaign messaging
 
-### Tagline / positioning
+### Tagline / positioning (campaign season)
 
 - **Re-Elect Shannon Mitchell**
 - **Public School Board Trustee — Niagara Falls**
 - **District School Board of Niagara**
 - Eight years of results; building safer, stronger schools
+
+### Post-election messaging (live site)
+
+- **Thank You / Re-Elected Shannon Mitchell**
+- Lead with gratitude and official results (9,475 votes · 35.03% · 1st of 5)
+- Record and priorities retained; CTA is **Stay Connected**, not vote/support
+- Logo badge: **Re-Elected**
 
 ---
 
@@ -197,13 +223,14 @@ Machine-readable caption metadata: `assets/instagram-posts.json`
 
 | Section | ID | Content source |
 |---------|-----|----------------|
-| Hero | — | Brand sheet + campaign PDF |
-| Meet Shannon | `#about` | Campaign PDF bio + Instagram filing photo |
+| Hero | — | Thank-you / re-elected framing + brand sheet |
+| Results | `#results` | Official City of Niagara Falls tallies |
+| Meet Shannon | `#about` | Updated bio (grateful to continue) + filing photo |
 | Our Record | `#record` | Campaign PDF accomplishments |
-| Priorities | `#priorities` | Campaign PDF platform |
+| Priorities | `#priorities` | Platform — “What I'll keep working for” |
 | In the Community | `#community` | Instagram photos |
-| Get Involved | `#get-involved` | Contact + Instagram CTA |
-| Footer | — | Domain, Instagram, legal disclaimer |
+| Stay Connected | `#connect` | Email + Instagram (no campaign ask) |
+| Footer | — | Re-Elected badge, domain, Instagram, legal disclaimer |
 
 ---
 
