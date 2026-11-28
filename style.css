@@ -311,6 +311,7 @@ body.crt::after {
     .desktop-canvas--home #window-bio,
     .desktop-canvas--home #window-nav,
     .desktop-canvas--home #window-shorts,
+    .desktop-canvas--home #window-tools,
     .desktop-canvas--shows #window-calendar,
     .desktop-canvas--about #window-about,
     .desktop-canvas--about #window-facts {
@@ -552,7 +553,7 @@ body:not(.desktop-freefloat) .desktop-canvas--home .win-grip,
     font-weight: bold;
 }
 
-.content a:not(.btn):not(.nav-tile):not(.press-thumb):not(.active-app):not(.start-btn):not(.start-item):not(.next-show) {
+.content a:not(.btn):not(.nav-tile):not(.press-thumb):not(.tool-card):not(.active-app):not(.start-btn):not(.start-item):not(.next-show) {
     color: #0000c0;
 }
 
@@ -1225,6 +1226,89 @@ button[type="submit"]:active {
 .press-thumb:focus span {
     background: var(--navy);
     color: #fff;
+}
+
+/* MY_PROGRAMS.EXE — comedy tools */
+
+.content ul.tool-grid {
+    list-style: none;
+    margin: 10px 0 4px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+}
+
+.content ul.tool-grid > li {
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+.tool-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background: var(--face);
+    box-shadow: var(--bevel-out);
+    padding: 4px 4px 6px;
+    color: #000;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+.tool-shot {
+    display: block;
+    background: #000;
+    box-shadow: var(--bevel-in);
+    padding: 2px;
+}
+
+.tool-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 40 / 21;
+    object-fit: cover;
+}
+
+.tool-name {
+    display: block;
+    margin: 8px 4px 2px;
+    padding: 1px 4px;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.tool-pitch {
+    display: block;
+    flex: 1;
+    margin: 0 8px 8px;
+    font-size: 13px;
+}
+
+.tool-url {
+    display: block;
+    margin: 0 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: #0000c0;
+    text-decoration: underline;
+}
+
+.tool-card:hover .tool-name,
+.tool-card:focus-visible .tool-name {
+    background: var(--navy);
+    color: #fff;
+}
+
+.tool-card:active {
+    box-shadow: var(--bevel-pressed);
+}
+
+.tool-card:focus-visible {
+    outline: 1px dotted #000;
+    outline-offset: -6px;
 }
 
 .bio-block {

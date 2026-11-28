@@ -757,6 +757,7 @@
     if (el.id === 'window-bio') return 480;
     if (el.id === 'window-nav') return 420;
     if (el.id === 'window-shorts') return 520;
+    if (el.id === 'window-tools') return 460;
     if (el.id === 'window-booking') return 380;
     if (el.classList.contains('window-media')) return 440;
     if (el.classList.contains('window-narrow')) return 160;
@@ -1070,6 +1071,7 @@
       startLink(homeHref('#window-shorts'), 'phone', 'Shorts Player') +
       startLink('shows.html', 'calendar', 'Show Calendar') +
       startLink('about.html', 'doc', 'About / Press Kit') +
+      startLink(homeHref('#window-tools'), 'computer', 'My Comedy Tools') +
       startLink('shows.html#window-booking', 'mail', 'Book Ryan') +
       '<div class="start-sep" role="separator"></div>' +
       '<div class="start-flyout-wrap">' +

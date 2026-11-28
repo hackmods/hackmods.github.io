@@ -11,6 +11,14 @@
 - [Shows](https://ryanmorris.ca/shows.html): Upcoming dates, venues, booking form
 - [About / Press](https://ryanmorris.ca/about.html): Bio, press kit, headshots
 
+## Comedy shows and tools
+
+Ryan produces and manages comedy shows in the Niagara region, and built these tools for running them:
+
+- [Niagara Comedy](https://niagaracomedy.com/): Every stand-up show in the Niagara region in one place, plus comedian pages, open mics and stage time
+- [Roast Battle Tracker](https://roastbattletracker.com/): Score a roast battle joke by joke, with a big-screen reveal and a leaderboard
+- [Who's Up](https://whosup.me/): Open mic sign-up by QR, a running order on your phone, and the lineup on the bar's TV
+
 ## Social & code
 
 - YouTube: https://www.youtube.com/@RyanMorrisComedy
