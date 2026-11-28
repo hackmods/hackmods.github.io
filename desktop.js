@@ -1071,7 +1071,7 @@
       startLink(homeHref('#window-shorts'), 'phone', 'Shorts Player') +
       startLink('shows.html', 'calendar', 'Show Calendar') +
       startLink('about.html', 'doc', 'About / Press Kit') +
-      startLink(homeHref('#window-tools'), 'computer', 'My Comedy Tools') +
+      startLink(homeHref('#window-tools'), 'computer', 'My Shows &amp; Tools') +
       startLink('shows.html#window-booking', 'mail', 'Book Ryan') +
       '<div class="start-sep" role="separator"></div>' +
       '<div class="start-flyout-wrap">' +
