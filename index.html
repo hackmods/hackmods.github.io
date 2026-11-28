@@ -9,7 +9,7 @@
     <link rel="icon" href="./favicon.png" sizes="16x16">
     <link rel="apple-touch-icon" href="./apple-touch-icon.png">
     <meta name="msapplication-TileImage" content="./favicon.png">
-    <meta name="description" content="Ryan Morris is a Niagara Falls stand-up comedian who produces and manages comedy shows in Niagara. Crowd work, anti-comedy, dad-life rants, every set filmed, and the comedy tools he built: Niagara Comedy, Roast Battle Tracker and Who’s Up.">
+    <meta name="description" content="Ryan Morris is a Niagara Falls stand-up comedian who produces and manages comedy shows in Niagara. Crowd work, anti-comedy, dad-life rants, every set filmed, and what he’s made: the Morris Secret Show, Niagara Comedy, Roast Battle Tracker and Who’s Up.">
     <meta name="keywords" content="Ryan Morris, Ryan Morris Comedy, Stand-up Comedy Niagara, Niagara Falls comedian, St. Catharines comedy, Southern Ontario Comedy, Laugh Lab, Bomb Comedy Tour, Buffalo Fan Bill, Niagara comedy producer, Niagara Comedy, Roast Battle Tracker, Who’s Up">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Ryan Morris">
@@ -76,13 +76,21 @@
             "https://www.linkedin.com/in/ryanjamesmorris",
             "https://niagaracomedy.com/",
             "https://roastbattletracker.com/",
-            "https://whosup.me/"
+            "https://whosup.me/",
+            "https://morrissecretshow.com/"
           ],
           "contactPoint": {
             "@type": "ContactPoint",
             "contactType": "booking",
             "url": "https://ryanmorris.ca/#window-booking"
           }
+        },
+        {
+          "@type": "WebSite",
+          "name": "Morris Secret Show",
+          "url": "https://morrissecretshow.com/",
+          "description": "A house party with a comedy show in it, in Niagara Falls. The address is a secret.",
+          "creator": { "@id": "https://ryanmorris.ca/#person" }
         },
         {
           "@type": "WebSite",
@@ -133,7 +141,7 @@
             <p class="hero-tagline" data-bind="tagline">I don’t repeat jokes, I repeat mistakes.</p>
             <a class="next-show" id="next-show" href="shows.html" hidden></a>
             <p class="lead">Niagara Falls stand-up comedian bringing unhinged crowd work, experimental anti-comedy, and the absolute worst dad-life advice on the internet. No polished, network-safe special here — this is a running archive of raw Canadian indie comedy, filmed live and numbered one set at a time.</p>
-            <p class="hero-producer">Ryan also <strong>produces and manages comedy shows in Niagara</strong>, and builds the tools that run them. <a href="#window-tools">See what he’s made</a> or <a href="#window-booking">ask about a show at your venue</a>.</p>
+            <p class="hero-producer">Ryan also <strong>produces and manages comedy shows in Niagara</strong>, including the <a href="https://morrissecretshow.com/" target="_blank" rel="noopener">Morris Secret Show</a>, and builds the tools that run them. <a href="#window-tools">See what he’s made</a> or <a href="#window-booking">ask about a show at your venue</a>.</p>
             <p class="hero-count">
                 <span class="visitor-counter" data-bind="sets-padded" data-count-up>000139</span>
                 <span>sets filmed, numbered and reviewed — the way a programmer ships code.</span>
@@ -149,40 +157,67 @@
     </div>
 
     <div class="window window-wide" id="window-tools" data-icon="computer">
-        <div class="title-bar"><span>MY_PROGRAMS.EXE — Things I’ve made</span></div>
+        <div class="title-bar"><span>MY_PROGRAMS.EXE — Shows &amp; tools I’ve made</span></div>
         <div class="content">
-            <h2>Comedy tools I’ve built</h2>
+            <h2>Shows I run, tools I’ve built</h2>
             <p class="muted">I produce and manage comedy shows in Niagara. When a show needed something that didn’t exist yet, I built it.</p>
-            <ul class="tool-grid">
-                <li>
-                    <a class="tool-card" href="https://niagaracomedy.com/" target="_blank" rel="noopener">
-                        <span class="tool-shot"><img src="made/niagaracomedy.jpg" alt="Niagara Comedy: every stand-up show in the region" width="640" height="336" loading="lazy"></span>
-                        <span class="tool-name">Niagara Comedy</span>
-                        <span class="tool-pitch">Every stand-up show in the Niagara region in one place, plus comedian pages, open mics and stage time.</span>
-                        <span class="tool-url">niagaracomedy.com</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="tool-card" href="https://roastbattletracker.com/" target="_blank" rel="noopener">
-                        <span class="tool-shot"><img src="made/roastbattletracker.jpg" alt="Roast Battle Tracker title card" width="640" height="336" loading="lazy"></span>
-                        <span class="tool-name">Roast Battle Tracker</span>
-                        <span class="tool-pitch">Score a roast battle joke by joke, with a big-screen reveal and a leaderboard.</span>
-                        <span class="tool-url">roastbattletracker.com</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="tool-card" href="https://whosup.me/" target="_blank" rel="noopener">
-                        <span class="tool-shot"><img src="made/whosup.jpg" alt="Who’s Up logo" width="640" height="336" loading="lazy"></span>
-                        <span class="tool-name">Who’s Up</span>
-                        <span class="tool-pitch">Open mic sign-up by QR, a running order on your phone, and the lineup on the bar’s TV.</span>
-                        <span class="tool-url">whosup.me</span>
-                    </a>
-                </li>
-            </ul>
+
+            <section class="tool-group" aria-labelledby="tools-shows-h">
+                <h3 class="tool-group-label" id="tools-shows-h">Shows I run</h3>
+                <a class="tool-card tool-card--feature" href="https://morrissecretshow.com/" target="_blank" rel="noopener">
+                    <span class="tool-shot"><img src="made/morrissecretshow.jpg" alt="Morris Secret Show poster: a house party with a comedy show in it" width="640" height="336" loading="lazy"></span>
+                    <span class="tool-body">
+                        <span class="tool-tag">Live show</span>
+                        <span class="tool-name">Morris Secret Show</span>
+                        <span class="tool-pitch">A house party with a comedy show in it, in Niagara Falls. The address is a secret: DM @ryanmorriscomedy for it.</span>
+                        <span class="tool-foot"><span class="tool-url">morrissecretshow.com</span><span class="tool-open" aria-hidden="true">Open ▸</span></span>
+                    </span>
+                </a>
+            </section>
+
+            <section class="tool-group" aria-labelledby="tools-built-h">
+                <h3 class="tool-group-label" id="tools-built-h">Tools I’ve built</h3>
+                <ul class="tool-grid">
+                    <li>
+                        <a class="tool-card" href="https://niagaracomedy.com/" target="_blank" rel="noopener">
+                            <span class="tool-shot"><img src="made/niagaracomedy.jpg" alt="Niagara Comedy: every stand-up show in the region" width="640" height="336" loading="lazy"></span>
+                            <span class="tool-body">
+                                <span class="tool-tag">For comedy fans</span>
+                                <span class="tool-name">Niagara Comedy</span>
+                                <span class="tool-pitch">Every stand-up show in the Niagara region in one place, plus comedian pages, open mics and stage time.</span>
+                                <span class="tool-foot"><span class="tool-url">niagaracomedy.com</span><span class="tool-open" aria-hidden="true">Open ▸</span></span>
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="tool-card" href="https://roastbattletracker.com/" target="_blank" rel="noopener">
+                            <span class="tool-shot"><img src="made/roastbattletracker.jpg" alt="Roast Battle Tracker title card" width="640" height="336" loading="lazy"></span>
+                            <span class="tool-body">
+                                <span class="tool-tag">For roast battles</span>
+                                <span class="tool-name">Roast Battle Tracker</span>
+                                <span class="tool-pitch">Score a roast battle joke by joke, with a big-screen reveal and a leaderboard.</span>
+                                <span class="tool-foot"><span class="tool-url">roastbattletracker.com</span><span class="tool-open" aria-hidden="true">Open ▸</span></span>
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="tool-card" href="https://whosup.me/" target="_blank" rel="noopener">
+                            <span class="tool-shot"><img src="made/whosup.jpg" alt="Who’s Up logo" width="640" height="336" loading="lazy"></span>
+                            <span class="tool-body">
+                                <span class="tool-tag">For open mic hosts</span>
+                                <span class="tool-name">Who’s Up</span>
+                                <span class="tool-pitch">Open mic sign-up by QR, a running order on your phone, and the lineup on the bar’s TV.</span>
+                                <span class="tool-foot"><span class="tool-url">whosup.me</span><span class="tool-open" aria-hidden="true">Open ▸</span></span>
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+
             <p class="transport">
                 <a class="btn btn-primary" href="#window-booking">Talk to me about a show</a>
             </p>
-            <div class="status-bar"><span class="status-field">3 object(s)</span><span class="status-field">Made in Niagara</span></div>
+            <div class="status-bar"><span class="status-field">4 object(s)</span><span class="status-field">Made in Niagara</span></div>
         </div>
     </div>
 
@@ -282,7 +317,7 @@
                 </a>
                 <a class="nav-tile" href="#window-tools">
                     <span class="nav-icon" data-icon="computer">🛠️</span>
-                    <span class="nav-label">My Tools</span>
+                    <span class="nav-label">Shows &amp; Tools</span>
                     <span class="nav-desc">Things I’ve made</span>
                 </a>
                 <a class="nav-tile" href="#window-bookers">
@@ -377,7 +412,7 @@
                 <li><b>Clean</b> <span><a href="clips.html?tag=clean">Family-friendly sets</a>, no swearing</span></li>
                 <li><b>Roasts</b> <span><a href="clips.html?tag=roast">Roast battles</a> at Spotlight and Rose City Comedy Collective</span></li>
                 <li><b>Online</b> <span><a href="clips.html?room=vr">VR shows</a> at Failed To Render VR</span></li>
-                <li><b>Producing</b> <span>Produces and manages comedy shows in Niagara. <a href="#window-booking">Ask about a show at your venue</a></span></li>
+                <li><b>Producing</b> <span>Produces and manages comedy shows in Niagara, including the <a href="https://morrissecretshow.com/" target="_blank" rel="noopener">Morris Secret Show</a>. <a href="#window-booking">Ask about a show at your venue</a></span></li>
                 <li><b>Area</b> <span>Niagara Falls, St. Catharines, Hamilton, and the Buffalo corridor</span></li>
                 <li data-booking-fact="lengths" hidden><b>Set lengths</b> <span></span></li>
                 <li data-booking-fact="hosting" hidden><b>Hosting</b> <span></span></li>

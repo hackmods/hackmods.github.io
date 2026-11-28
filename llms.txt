@@ -15,6 +15,7 @@
 
 Ryan produces and manages comedy shows in the Niagara region, and built these tools for running them:
 
+- [Morris Secret Show](https://morrissecretshow.com/): A house party with a comedy show in it, in Niagara Falls; the address is a secret (DM @ryanmorriscomedy)
 - [Niagara Comedy](https://niagaracomedy.com/): Every stand-up show in the Niagara region in one place, plus comedian pages, open mics and stage time
 - [Roast Battle Tracker](https://roastbattletracker.com/): Score a roast battle joke by joke, with a big-screen reveal and a leaderboard
 - [Who's Up](https://whosup.me/): Open mic sign-up by QR, a running order on your phone, and the lineup on the bar's TV
