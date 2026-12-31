@@ -11,6 +11,7 @@
  *   New short?          Add it to `shorts` (best ones first — the first plays on the home page).
  *   New podcast ep?     Add it to the top of `podcast.episodes`.
  *
+ *   New character?      Swap a `clip` id in `frontRow`. Drawings live in CAST in site.js.
  *   New heckle comeback? Add it to `heckles`. Keep the last one last: it offers a show.
  *
  * Video ids are the part after `watch?v=` (or `/shorts/`) in the YouTube URL.
@@ -353,6 +354,21 @@ window.SITE = {
     'STILL GETTING IT',
     'CAN I GET A HOYA',
     'SUPPORT LOCAL COMEDY'
+  ],
+
+  /*
+   * Who is sitting in the front row on the home page. `clip` is the video each
+   * one opens and has to be in `clips` above. Phones show the first six or seven.
+   */
+  frontRow: [
+    { name: 'Buffalo Fan Bill', art: 'bill', clip: 'eLnQ4LRqHLY' },
+    { name: 'The ghost', art: 'ghost', clip: 'UevZFqrmsFo' },
+    { name: 'The Tooth Fairy King', art: 'fairy', clip: 'tG4Xd46NtO0' },
+    { name: 'Gary the puppet', art: 'gary', clip: '20f4R9GRU3s' },
+    { name: '“Doug Ford”', art: 'ford', clip: 'IsYaxgB86BY' },
+    { name: 'The owl', art: 'owl', clip: 'b3p9mBinPog' },
+    { name: 'The reindeer', art: 'reindeer', clip: 'zZ1jK_N1kEc' },
+    { name: 'A paper bag', art: 'bag', clip: 'ftc4sssVTc4' }
   ],
 
   /*

@@ -641,28 +641,217 @@ textarea {
 }
 
 .stage {
+    --floor: 40px;
+    --seat: 48px;
+    --drape: 12px;
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 18px;
-    padding: 22px 16px 24px;
+    padding: 22px 20px calc(var(--seat) + 22px);
     text-align: center;
     color: #fff;
     text-shadow: 1px 1px 0 #000;
+    overflow: hidden;
     background-color: #260c07;
     background-image:
-        radial-gradient(circle at var(--sx) var(--sy), rgba(255, 232, 160, 0.2) 0, rgba(255, 232, 160, 0.16) 130px, transparent 240px),
+        radial-gradient(circle at var(--sx) var(--sy), rgba(255, 232, 160, 0.16) 0, rgba(255, 232, 160, 0.13) 130px, transparent 240px),
         radial-gradient(circle at var(--sx) var(--sy), transparent 110px, rgba(10, 2, 0, 0.55) 260px, rgba(10, 2, 0, 0.8) 560px),
+        linear-gradient(#2a1608 3px, transparent 3px),
+        repeating-linear-gradient(90deg, #8a5a2a 0, #8a5a2a 52px, #5a3816 52px, #5a3816 54px),
         var(--brick);
-    border-bottom: 8px solid #6b4420;
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+    background-size: auto, auto, 100% var(--floor), 100% var(--floor), auto;
+    background-position: 0 0, 0 0, 0 100%, 0 100%, calc(var(--px, 0) * 3px) 0;
     box-shadow: inset 0 2px 0 #000, 0 2px 0 #000;
     transition: --sx 0.18s ease-out, --sy 0.18s ease-out;
+}
+
+/* Flex items take a z-index without being positioned, so the sign can hang off the stage itself */
+.stage-copy,
+.stage .frame {
+    z-index: 1;
 }
 
 .stage-copy {
     min-width: 0;
     max-width: 100%;
+}
+
+/* Velvet at both edges. It opens once per visit, straight after the boot screen. */
+.stage::before,
+.stage::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 12px;
+    z-index: 2;
+    width: var(--drape);
+    background: repeating-linear-gradient(90deg, #6e0710 0, #b30f1f 4px, #d8283a 7px, #8f0a17 11px, #6e0710 13px);
+    border-bottom: 4px solid var(--gold);
+    box-shadow: 0 0 12px 2px rgba(0, 0, 0, 0.6);
+    pointer-events: none;
+}
+
+.stage::before {
+    left: 0;
+}
+
+.stage::after {
+    right: 0;
+}
+
+.stage.is-opening::before,
+.stage.is-opening::after {
+    animation: curtain 1.5s cubic-bezier(0.6, 0, 0.2, 1) backwards;
+}
+
+@keyframes curtain {
+    from { width: 50.5%; }
+}
+
+/* The light has a source: a lamp above the top edge */
+.beam {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(rgba(255, 240, 190, 0.3), rgba(255, 240, 190, 0.05) 42%, transparent 68%);
+    clip-path: polygon(calc(var(--sx) - 9px) 0, calc(var(--sx) + 9px) 0, calc(var(--sx) + 150px) 100%, calc(var(--sx) - 150px) 100%);
+}
+
+/* The front row: Ryan's own characters (SITE.frontRow). They watch the stage,
+   look round when you point at them, and link to their sets. */
+.front-row {
+    position: absolute;
+    left: var(--drape);
+    right: var(--drape);
+    bottom: 5px;
+    z-index: 3;
+    display: flex;
+    justify-content: space-evenly;
+    height: var(--seat);
+    transform: translateX(calc(var(--px, 0) * -5px));
+    transition: transform 0.2s ease-out;
+}
+
+.seat {
+    position: relative;
+    display: block;
+    width: var(--seat);
+    height: var(--seat);
+    text-shadow: none;
+}
+
+.seat-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--back) 0 0 / 100% 100% no-repeat;
+    image-rendering: pixelated;
+    filter: brightness(0.72);
+}
+
+.seat:hover .seat-art,
+.seat:focus-visible .seat-art,
+.seat.is-looking .seat-art,
+.seat.is-heckling .seat-art {
+    background-image: var(--face);
+    filter: none;
+}
+
+.seat:hover .seat-art,
+.seat:focus-visible .seat-art {
+    transform: translateY(-6px);
+}
+
+.seat:focus-visible {
+    outline: 2px dashed var(--show-yellow);
+}
+
+.seat-name,
+.seat-boo {
+    position: absolute;
+    bottom: calc(100% + 9px);
+    left: 50%;
+    z-index: 5;
+    width: max-content;
+    max-width: 190px;
+    padding: 2px 6px;
+    transform: translateX(-50%);
+    background: #ffffe1;
+    border: 1px solid #000;
+    color: #000;
+    font-size: 12px;
+    line-height: 1.3;
+    text-align: center;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.seat:first-child .seat-name {
+    left: 0;
+    transform: none;
+}
+
+.seat:last-child .seat-name {
+    right: 0;
+    left: auto;
+    transform: none;
+}
+
+.seat:hover .seat-name,
+.seat:focus-visible .seat-name,
+.seat.is-heckling .seat-boo {
+    visibility: visible;
+}
+
+.seat-boo {
+    background: #fff;
+    border-width: 2px;
+    font-family: var(--font-sign);
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.seat.is-heckling .seat-name {
+    visibility: hidden;
+}
+
+.seat.is-heckling .seat-art {
+    animation: hop 0.35s steps(4) 4;
+}
+
+.stage.is-laughing .seat-art,
+.stage.is-laughing .crowd {
+    animation: hop 0.3s steps(4) 5;
+}
+
+.seat:nth-child(3n + 1) .seat-art { animation-delay: 0.07s !important; }
+.seat:nth-child(3n + 2) .seat-art { animation-delay: 0.16s !important; }
+
+@keyframes hop {
+    50% { translate: 0 -7px; }
+}
+
+/* Everyone behind them, closest to us. Moves the most, so the room has depth. */
+.crowd {
+    position: absolute;
+    left: -24px;
+    right: -24px;
+    bottom: -10px;
+    z-index: 4;
+    height: 36px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='36' shape-rendering='crispEdges'%3E%3Cpath fill='%230c0403' d='M29 10h10v2h2v10h-2v3h-10v-3h-2v-10h2z M20 25h28v2h3v23h-34v-23h3z M86 6h12v2h2v10h-2v3h-12v-3h-2v-10h2z M76 21h32v2h3v23h-38v-23h3z M145 12h10v2h2v10h-2v3h-10v-3h-2v-10h2z M136 27h28v2h3v23h-34v-23h3z M206 7h12v2h2v10h-2v3h-12v-3h-2v-10h2z M196 22h32v2h3v23h-38v-23h3z M263 11h10v2h2v10h-2v3h-10v-3h-2v-10h2z M254 26h28v2h3v23h-34v-23h3z M322 8h12v2h2v10h-2v3h-12v-3h-2v-10h2z M312 23h32v2h3v23h-38v-23h3z M88 1h8v5h-8z M143 10h14v5h7v2h-21z M203 9h2v6h-2z M219 9h2v6h-2z M206 5h12v2h-12z'/%3E%3Cpath fill='%236b4626' d='M29 10h10v1h-10z M20 25h7v1h-7z M41 25h7v1h-7z M86 6h12v1h-12z M76 21h8v1h-8z M100 21h8v1h-8z M145 12h10v1h-10z M136 27h7v1h-7z M157 27h7v1h-7z M206 7h12v1h-12z M196 22h8v1h-8z M220 22h8v1h-8z M263 11h10v1h-10z M254 26h7v1h-7z M275 26h7v1h-7z M322 8h12v1h-12z M312 23h8v1h-8z M336 23h8v1h-8z'/%3E%3Cpath fill='%23e0a020' d='M236 17h7v8h-7z'/%3E%3Cpath fill='%23fff' d='M235 15h9v2h-9z'/%3E%3Cpath fill='%230c0403' d='M233 25h12v11h-12z'/%3E%3C/svg%3E") 50% 0 / auto 100% repeat-x;
+    image-rendering: pixelated;
+    pointer-events: none;
+    transform: translateX(calc(var(--px, 0) * -15px));
+    transition: transform 0.2s ease-out;
+}
+
+/* Secret Show posters taped to the producer page's wall */
+.wall-posters {
+    display: none;
 }
 
 .stage h1 {
@@ -673,7 +862,7 @@ textarea {
     line-height: 1;
     letter-spacing: 0.01em;
     color: var(--show-yellow);
-    text-shadow: 3px 3px 0 #000, 5px 5px 0 var(--show-red);
+    text-shadow: 3px 3px 0 #000, 5px 5px 0 var(--show-red), calc(var(--shx, 4px) * 2.2) calc(var(--shy, 6px) * 2) 5px rgba(0, 0, 0, 0.6);
     transform: rotate(-2deg);
 }
 
@@ -682,7 +871,7 @@ textarea {
     font-size: 1.8rem;
     font-size: clamp(1.7rem, 4.6cqi, 3rem);
     line-height: 1.15;
-    margin-bottom: 16px;
+    margin-bottom: 20px;
     text-shadow: 2px 2px 0 #000, 4px 4px 0 var(--show-red);
     transform: rotate(-1deg);
 }
@@ -720,7 +909,7 @@ textarea {
     padding: 0;
     background: #000;
     border: 7px ridge var(--gold);
-    box-shadow: 4px 4px 0 #000;
+    box-shadow: var(--shx, 4px) var(--shy, 6px) 0 rgba(0, 0, 0, 0.78);
     margin: 0 auto;
 }
 
@@ -813,22 +1002,34 @@ html:not(.js) .linkish {
     padding: 16px 16px 0;
 }
 
+/* Seats that don't fit a phone's front row */
+@container hero (max-width: 399px) {
+    .seat:nth-child(n + 8) {
+        display: none;
+    }
+}
+
+@container hero (max-width: 345px) {
+    .seat:nth-child(n + 7) {
+        display: none;
+    }
+}
+
 @container hero (min-width: 600px) {
     .stage {
-        --sx: 150px;
-        --sy: 40%;
+        --sx: 160px;
+        --sy: 36%;
+        --seat: 64px;
+        --drape: 26px;
+        --floor: 58px;
         flex-direction: row;
         gap: 34px;
-        padding: 28px 36px 26px;
+        padding: 26px 48px calc(var(--seat) + 34px);
         text-align: left;
     }
 
     .stage--text {
         --sx: 40%;
-    }
-
-    .stage--text .stage-copy {
-        padding-right: 120px;
     }
 
     .stage .lead {
@@ -848,15 +1049,17 @@ html:not(.js) .linkish {
         max-width: 200px;
     }
 
-    .stage .applause {
-        position: absolute;
-        top: 20px;
-        right: 24px;
-        margin: 0;
-    }
-
     .stage .crowd-controls {
         justify-content: flex-start;
+    }
+
+    .crowd {
+        bottom: -26px;
+        height: 72px;
+    }
+
+    .front-row {
+        bottom: 14px;
     }
 
     .stage .next-show {
@@ -878,6 +1081,77 @@ html:not(.js) .linkish {
     .hero .btn-row {
         justify-content: flex-start;
         margin: 18px 36px 0;
+    }
+}
+
+@container hero (min-width: 860px) {
+    .stage:not(.stage--text) .applause {
+        position: absolute;
+        top: 22px;
+        right: 48px;
+        z-index: 1;
+        margin: 0;
+    }
+
+    .wall-posters {
+        position: relative;
+        z-index: 1;
+        display: block;
+        flex: 0 0 300px;
+        height: 200px;
+        margin-right: 10px;
+    }
+
+    .wall-posters span {
+        position: absolute;
+        top: 8px;
+        left: 0;
+        width: 124px;
+        transform: rotate(-7deg);
+        transition: transform 0.18s ease-out;
+    }
+
+    .wall-posters span:nth-child(2) {
+        top: 0;
+        left: 88px;
+        transform: rotate(3deg);
+    }
+
+    .wall-posters span:nth-child(3) {
+        top: 14px;
+        left: 178px;
+        transform: rotate(9deg);
+    }
+
+    .wall-posters:hover span:nth-child(1) { transform: rotate(-10deg) translateX(-8px); }
+    .wall-posters:hover span:nth-child(2) { transform: rotate(0) scale(1.06); }
+    .wall-posters:hover span:nth-child(3) { transform: rotate(12deg) translateX(8px); }
+
+    .wall-posters img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid #000;
+        box-shadow: var(--shx, 5px) var(--shy, 7px) 4px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Masking tape */
+    .wall-posters span::before {
+        content: "";
+        position: absolute;
+        top: -8px;
+        left: 50%;
+        width: 44px;
+        height: 16px;
+        margin-left: -22px;
+        background: rgba(240, 226, 170, 0.86);
+        box-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
+        transform: rotate(-3deg);
+    }
+
+    .wall-posters:focus-visible {
+        outline: 3px dashed var(--show-yellow);
+        outline-offset: 6px;
     }
 }
 
@@ -2220,12 +2494,24 @@ button[type="submit"]:active {
     .next-show::before,
     .frame.is-swinging,
     .applause.is-lit,
+    .seat-art,
+    .stage.is-laughing .crowd,
+    .stage.is-opening::before,
+    .stage.is-opening::after,
     .blink {
         animation: none;
     }
 
-    .stage {
+    .stage,
+    .front-row,
+    .crowd,
+    .wall-posters span {
         transition: none;
+    }
+
+    .seat.is-heckling .seat-art,
+    .stage.is-laughing .seat-art {
+        animation: none;
     }
 
     .resource-fill {
