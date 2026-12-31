@@ -325,22 +325,24 @@
     }
   };
 
-  /** Rows of palette letters to a data URL. */
+  /** Rows of palette letters to a data URL. A string of SVG: a canvas per icon cost phones half a second. */
   function pixelUrl(rows) {
-    var canvas = document.createElement('canvas');
-    canvas.width = 16;
-    canvas.height = 16;
-    var ctx = canvas.getContext && canvas.getContext('2d');
-    if (!ctx) return '';
+    var runs = {};
     rows.forEach(function (row, y) {
-      for (var x = 0; x < 16; x++) {
+      var x = 0;
+      while (x < 16) {
+        var from = x;
         var color = PALETTE[row.charAt(x)];
-        if (!color) continue;
-        ctx.fillStyle = color;
-        ctx.fillRect(x, y, 1, 1);
+        while (x < 16 && row.charAt(x) === row.charAt(from)) x++;
+        if (color) runs[color] = (runs[color] || '') + 'M' + from + ' ' + y + 'h' + (x - from) + 'v1H' + from + 'z';
       }
     });
-    return canvas.toDataURL();
+    return 'data:image/svg+xml,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges">' +
+      Object.keys(runs).map(function (color) {
+        return '<path fill="' + color + '" d="' + runs[color] + '"/>';
+      }).join('') + '</svg>'
+    );
   }
 
   /** Apply 'x,yPIXELS' patches to a character's back to get their face. */
@@ -502,36 +504,25 @@
     '<path class="jazz-purple" stroke-width="5" opacity="0.8" d="M112 440 L232 352 L214 414 L352 330 L330 398 L486 318"/>' +
     '</g></svg>';
 
-  function endBootHold() {
-    root.classList.remove('booting');
-  }
+  // Matches the typing speed in style.css: nine lines, then a beat.
+  var BIOS_MS = 1100;
+  var SPLASH_MS = 1300;
 
-  function boot(force) {
-    var isHome = !!$('.desktop-canvas--home');
-    if (!force && (!isHome || readStore(sessionStorage, BOOT_KEY) || window.location.hash || reducedMotion())) {
-      endBootHold();
+  /**
+   * The boot screen is in index.html and types itself with CSS, so it is up before this script
+   * arrives. This adds the splash, the skip key and the curtain.
+   */
+  function boot() {
+    var screen = $('#boot-screen');
+    if (!screen) return;
+    if (!root.classList.contains('booting')) {
+      screen.remove();
       return;
     }
     writeStore(sessionStorage, BOOT_KEY, '1');
 
-    var lines = [
-      'HACKMODS BIOS v' + (setCount / 100).toFixed(2) + '   (C) 1991 Morris Microsystems',
-      '',
-      'CPU: Dad-Life 486DX2-66 ................ OK',
-      'Memory test: ' + setCount + ' sets ................. OK',
-      'Detecting primary mic .................. SM58',
-      'Detecting crowd ........................ 6 people, 1 heckler',
-      'Mounting NIAGARA: ...................... OK',
-      '',
-      'Starting ' + SITE.brand + ' ...'
-    ];
-
-    var screen = document.createElement('div');
-    screen.className = 'boot-screen';
-    screen.setAttribute('role', 'status');
-    screen.setAttribute('aria-label', 'Starting ' + SITE.brand);
-    screen.innerHTML = '<pre></pre><span class="boot-skip">Press any key to skip</span>';
-    var pre = $('pre', screen);
+    var paint = window.performance && performance.getEntriesByType && performance.getEntriesByType('paint')[0];
+    var shownFor = paint ? performance.now() - paint.startTime : 0;
     var timers = [];
     var done = false;
 
@@ -540,10 +531,11 @@
       done = true;
       timers.forEach(clearTimeout);
       document.removeEventListener('keydown', finish, true);
-      endBootHold();
       screen.classList.add('is-leaving');
-      openCurtain();
+      // Past the failsafe in style.css the page is already showing: don't close the curtain on it.
+      if (shownFor < 3000) openCurtain();
       setTimeout(function () {
+        root.classList.remove('booting');
         screen.remove();
       }, 260);
     }
@@ -560,21 +552,25 @@
       var icon = iconImg('mic', true);
       if (icon) el.insertBefore(icon, el.firstChild.nextSibling);
       screen.appendChild(el);
-      timers.push(setTimeout(finish, 1900));
+      timers.push(setTimeout(finish, SPLASH_MS));
     }
 
-    lines.forEach(function (line, i) {
-      timers.push(
-        setTimeout(function () {
-          pre.textContent += line + '\n';
-        }, 130 * i)
-      );
-    });
-    timers.push(setTimeout(splash, 130 * lines.length + 350));
-
+    // Slow connection: they have waited long enough, so get on with the show.
+    if (shownFor > BIOS_MS + 600) {
+      finish();
+      return;
+    }
+    screen.classList.add('is-live');
+    timers.push(setTimeout(splash, Math.max(0, BIOS_MS - shownFor)));
     screen.addEventListener('click', finish);
     document.addEventListener('keydown', finish, true);
-    document.body.appendChild(screen);
+  }
+
+  function reboot() {
+    try {
+      sessionStorage.removeItem(BOOT_KEY);
+    } catch (e) {}
+    window.location.href = './';
   }
 
   function safeScreen() {
@@ -588,7 +584,7 @@
     function wake() {
       document.removeEventListener('keydown', wake, true);
       el.remove();
-      boot(true);
+      reboot();
     }
     el.addEventListener('click', wake);
     document.addEventListener('keydown', wake, true);
@@ -603,7 +599,7 @@
       html: '<p>Are you sure you want to stop the show?</p><p>Unsaved punchlines will be lost.</p>',
       buttons: [
         { label: 'Shut down', primary: true, action: safeScreen },
-        { label: 'Restart', action: function () { boot(true); } },
+        { label: 'Restart', action: reboot },
         { label: 'Cancel' }
       ]
     });
@@ -661,6 +657,7 @@
       var key = el.getAttribute('data-bind');
       if (key === 'sets') el.textContent = String(setCount);
       else if (key === 'sets-padded') el.textContent = padCount(setCount);
+      else if (key === 'bios') el.textContent = (setCount / 100).toFixed(2);
       else if (key === 'produced') el.textContent = String(producedCount);
       else if (key === 'most-comics') el.textContent = String(mostComics);
       else if (key === 'tagline') el.textContent = SITE.tagline;
@@ -676,6 +673,8 @@
     while (str.length < 6) str = '0' + str;
     return str;
   }
+
+  var MARQUEE_PX = 10.9; // average width of a banner letter
 
   function buildMarquee() {
     var track = $('.marquee-text');
@@ -698,7 +697,9 @@
     var half = run + run + run;
     track.innerHTML = half + half;
     track.classList.add('is-looped');
-    track.style.animationDuration = Math.max(20, Math.round(track.scrollWidth / 2 / 55)) + 's';
+    // By letter count, about 55px a second. Measuring the width instead made phones lay out the page early.
+    var letters = items.join('').length + items.length * 3;
+    track.style.animationDuration = Math.max(20, Math.round((letters * 3 * MARQUEE_PX) / 55)) + 's';
   }
 
   function embedUrl(id, autoplay) {
@@ -726,9 +727,10 @@
     var poster = document.createElement('button');
     poster.type = 'button';
     poster.className = 'video-poster';
-    poster.style.backgroundImage = 'url(https://i.ytimg.com/vi/' + video.id + '/hqdefault.jpg)';
     poster.setAttribute('aria-label', 'Play: ' + video.title);
-    poster.innerHTML = '<span class="video-poster-play">Play</span>';
+    poster.innerHTML =
+      '<img src="https://i.ytimg.com/vi/' + encodeURIComponent(video.id) + '/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">' +
+      '<span class="video-poster-play">Play</span>';
     poster.addEventListener('click', function () {
       playVideo(frame, video);
     });
@@ -1014,13 +1016,13 @@
     var upcoming = upcomingShows();
 
     var ticker = $('#next-show');
+    if (ticker) ticker.hidden = !upcoming.length;
     if (ticker && upcoming.length) {
       var next = upcoming[0];
       ticker.textContent =
         (next.isToday ? 'Tonight' : 'Next show: ' + showDateText(next)) +
         (next.show.time ? ', ' + next.show.time : '') +
         ' — ' + next.show.title + (next.show.city ? ', ' + next.show.city.replace(/,.*$/, '') : '');
-      ticker.hidden = false;
     }
 
     var list = $('#show-list');
@@ -1067,21 +1069,59 @@
     var status = $('#show-status');
     if (status) status.textContent = upcoming.length + ' date(s) on the calendar';
 
-    var events = upcoming
-      .filter(function (entry) {
-        return entry.show.date;
-      })
-      .map(function (entry) {
-        return {
-          '@type': 'ComedyEvent',
-          name: SITE.name + ' — ' + entry.show.title,
-          startDate: entry.show.date,
-          performer: { '@type': 'Person', name: SITE.name },
-          location: { '@type': 'Place', name: entry.show.venue, address: entry.show.city },
-          url: entry.show.tickets || window.location.href
-        };
-      });
-    if (events.length) addJsonLd({ '@context': 'https://schema.org', '@graph': events });
+    if (list) addJsonLd({ '@context': 'https://schema.org', '@graph': upcoming.map(eventData) });
+  }
+
+  /** '8:00 PM' on the show's date, with the show's own UTC offset. */
+  function startsAt(entry) {
+    var ymd = entry.when.toISOString().slice(0, 10);
+    var m = /^(\d+)(?::(\d+))?\s*(AM|PM)$/i.exec(entry.show.time || '');
+    if (!m) return ymd;
+    var hour = (Number(m[1]) % 12) + (/pm/i.test(m[3]) ? 12 : 0);
+    var offset = '';
+    try {
+      offset = new Intl.DateTimeFormat('en-US', { timeZone: SITE.timezone, timeZoneName: 'longOffset' })
+        .formatToParts(entry.when)
+        .filter(function (part) { return part.type === 'timeZoneName'; })[0]
+        .value.replace('GMT', '');
+    } catch (e) {}
+    return ymd + 'T' + (hour < 10 ? '0' : '') + hour + ':' + (m[2] || '00') + ':00' + offset;
+  }
+
+  /** The format search engines list events from. */
+  function eventData(entry) {
+    var show = entry.show;
+    var venue = (show.venue || '').split(/,\s*/);
+    var city = (show.city || '').split(/,\s*/);
+    var url = show.tickets || show.link || 'https://ryanmorris.ca/shows.html';
+    var event = {
+      '@type': 'ComedyEvent',
+      name: show.title,
+      startDate: startsAt(entry),
+      eventStatus: 'https://schema.org/EventScheduled',
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      description: show.note,
+      location: {
+        '@type': 'Place',
+        name: venue[0],
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: venue.slice(1).join(', ') || undefined,
+          addressLocality: city[0],
+          addressRegion: city[1],
+          addressCountry: 'CA'
+        }
+      },
+      url: url
+    };
+    if (show.organizer) event.organizer = { '@type': 'Organization', name: show.organizer, url: show.link };
+    if (show.free) {
+      event.isAccessibleForFree = true;
+      event.offers = { '@type': 'Offer', price: 0, priceCurrency: 'CAD', availability: 'https://schema.org/InStock', url: url };
+    }
+    // Only a dated gig promises that Ryan is on. At the weekly show it depends on the lineup.
+    if (show.date) event.performer = { '@type': 'Person', '@id': 'https://ryanmorris.ca/#person', name: SITE.name };
+    return event;
   }
 
   function addJsonLd(data) {
@@ -1328,20 +1368,6 @@
       var row = $('.clip-row.is-selected', list);
       if (row && wanted) list.scrollTop = row.offsetTop - list.offsetTop;
     }
-
-    addJsonLd({
-      '@context': 'https://schema.org',
-      '@type': 'ItemList',
-      name: SITE.name + ' Comedy — Set Archive',
-      itemListElement: SITE.clips.map(function (clip, i) {
-        return {
-          '@type': 'ListItem',
-          position: i + 1,
-          name: clipHeading(clip),
-          url: 'https://www.youtube.com/watch?v=' + clip.id
-        };
-      })
-    });
   }
 
   /* ---------- booking + press ---------- */
@@ -1461,7 +1487,7 @@
         .filter(function (show) { return show.poster; })
         .slice(0, 3)
         .map(function (show) {
-          return '<span><img src="' + esc(show.poster) + '" alt="" width="480" height="640"></span>';
+          return '<span><img src="' + esc(show.poster) + '" alt="" width="480" height="640" loading="lazy" decoding="async"></span>';
         })
         .join('');
     }
@@ -1597,7 +1623,7 @@
     about: aboutDialog,
     heckle: heckle,
     shutdown: shutdownDialog,
-    boot: boot
+    boot: reboot
   };
 
   // Runs before desktop.js measures and wires the windows.
@@ -1619,7 +1645,7 @@
   wireStage();
   wireFidgeting();
   animateCounters();
-  boot(false);
+  boot();
 
   // desktop.js has injected the Start menu and widgets by now.
   document.addEventListener('DOMContentLoaded', function () {

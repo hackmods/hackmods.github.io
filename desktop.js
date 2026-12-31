@@ -35,7 +35,7 @@
 
   function pageBase() {
     // Not by file name: GitHub Pages also serves /producer, /clips and so on.
-    return document.querySelector('.desktop-canvas--home') ? '' : 'index.html';
+    return document.querySelector('.desktop-canvas--home') ? '' : './';
   }
 
   function homeHref(hash) {
@@ -1113,7 +1113,7 @@
       startLink('about.html', 'doc', 'About / Press Kit') +
       startLink('producer.html', 'clipboard', 'Produce a Show') +
       startLink(homeHref('#window-tools'), 'computer', 'My Shows &amp; Tools') +
-      startLink('shows.html#window-booking', 'mail', 'Book Ryan') +
+      startLink('book.html', 'mail', 'Book Ryan') +
       '<div class="start-sep" role="separator"></div>' +
       '<div class="start-flyout-wrap">' +
       '<button type="button" class="start-item start-flyout-trigger" aria-expanded="false" aria-haspopup="true">' + startIco('play') + 'Links</button>' +

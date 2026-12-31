@@ -1,33 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ryanmorris.ca/</loc>
     <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://ryanmorris.ca/clips.html</loc>
+    <loc>https://ryanmorris.ca/book.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://ryanmorris.ca/shows.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://ryanmorris.ca/about.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ryanmorris.ca/producer.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <image:image><image:loc>https://ryanmorris.ca/made/posters/secret-show-8.webp</image:loc></image:image>
+    <image:image><image:loc>https://ryanmorris.ca/made/posters/secret-show-7.webp</image:loc></image:image>
+    <image:image><image:loc>https://ryanmorris.ca/made/posters/secret-show-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://ryanmorris.ca/made/posters/secret-show-5.webp</image:loc></image:image>
+    <image:image><image:loc>https://ryanmorris.ca/made/posters/secret-show-4.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ryanmorris.ca/shows.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://ryanmorris.ca/clips.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://ryanmorris.ca/about.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://ryanmorris.ca/RyanMorrisSquare.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ryanmorris.ca/RyanMorrisHorizontal.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ryanmorris.ca/RyanMorrisCropped.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ryanmorris.ca/RyanMorrisGroupPhoto.jpg</image:loc></image:image>
   </url>
 </urlset>
