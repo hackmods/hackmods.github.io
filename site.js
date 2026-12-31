@@ -61,6 +61,11 @@
     return isNumberedSet(clip) && clip.set > max ? clip.set : max;
   }, 0);
 
+  /** Shows are numbered too, so the count is the highest number, not how many are listed. */
+  var producedCount = (SITE.produced || []).reduce(function (max, show) {
+    return show.number > max ? show.number : max;
+  }, 0);
+
   function clipLabel(clip) {
     return isNumberedSet(clip) ? 'Set #' + clip.set : String(clip.set);
   }
@@ -151,6 +156,12 @@
       'kyyyyyykkkkkkkk.', 'kyyyyyyyyyyyyok.', 'kyyyyyyyyyyyyok.', 'kyyyyyyyyyyyyok.',
       'kyyyyyyyyyyyyok.', 'kyyyyyyyyyyyyok.', 'kyyyyyyyyyyyyok.', 'kyyyyyyyyyyyyok.',
       'kyoooooooooooook', 'kkkkkkkkkkkkkkk.', '................', '................'
+    ],
+    clipboard: [
+      '......kkkk......', '.kkkkkssskkkkk..', '.kookssssskook..', '.kookkkkkkkook..',
+      '.kowwwwwwwwwok..', '.kowdwwwwwwwok..', '.kowwdwnnnnwok..', '.kowwwwwwwwwok..',
+      '.kowdwwwwwwwok..', '.kowwdwnnnnwok..', '.kowwwwwwwwwok..', '.kowrwwwwwwwok..',
+      '.kowwrwnnnnwok..', '.kowwwwwwwwwok..', '.kooooooooooook.', '.kkkkkkkkkkkkkk.'
     ],
     computer: [
       '..kkkkkkkkkkkk..', '..kssssssssssk..', '..ksnnnnnnnnsk..', '..ksnlnnnnnnsk..',
@@ -539,6 +550,7 @@
       var key = el.getAttribute('data-bind');
       if (key === 'sets') el.textContent = String(setCount);
       else if (key === 'sets-padded') el.textContent = padCount(setCount);
+      else if (key === 'produced') el.textContent = String(producedCount);
       else if (key === 'tagline') el.textContent = SITE.tagline;
       else if (key === 'clips') el.textContent = String(SITE.clips.length);
       else if (key === 'vr-sets') {
@@ -561,7 +573,7 @@
       : track.textContent.split('⚡');
     items = items
       .map(function (item) {
-        return item.replace('{sets}', setCount).trim();
+        return item.replace('{sets}', setCount).replace('{produced}', producedCount).trim();
       })
       .filter(Boolean);
     if (!items.length) return;
@@ -859,14 +871,19 @@
     var out = [];
     (SITE.shows || []).forEach(function (show) {
       var when;
+      var skipped = null;
       if (show.date) {
         when = parseDate(show.date);
       } else if (typeof show.weekday === 'number') {
         var ahead = (show.weekday - today.getUTCDay() + 7) % 7;
         when = new Date(today.getTime() + ahead * 86400000);
+        while ((show.skip || []).indexOf(when.toISOString().slice(0, 10)) !== -1) {
+          skipped = skipped || when;
+          when = new Date(when.getTime() + 7 * 86400000);
+        }
       }
       if (!when || when < today) return;
-      out.push({ show: show, when: when, isToday: when.getTime() === today.getTime() });
+      out.push({ show: show, when: when, skipped: skipped, isToday: when.getTime() === today.getTime() });
     });
     return out.sort(function (a, b) {
       return a.when - b.when;
@@ -874,7 +891,10 @@
   }
 
   function showDateText(entry) {
-    var d = entry.when;
+    return dateText(entry.when);
+  }
+
+  function dateText(d) {
     return DAYS[d.getUTCDay()] + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCDate();
   }
 
@@ -913,6 +933,7 @@
           '<div class="show-body"><strong>' + esc(show.title) +
           (badge ? '<span class="show-badge">' + badge + '</span>' : '') + '</strong>' +
           '<p><span class="sr-only">' + showDateText(entry) + ' — </span>' + where + '</p>' +
+          (entry.skipped ? '<p><strong class="show-off">No show ' + dateText(entry.skipped) + '.</strong></p>' : '') +
           (show.note ? '<p class="muted">' + esc(show.note) + '</p>' : '') +
           (show.tickets || show.link || show.map
             ? '<p class="transport">' +
@@ -956,6 +977,38 @@
     script.type = 'application/ld+json';
     script.textContent = JSON.stringify(data);
     document.head.appendChild(script);
+  }
+
+  /* ---------- producer page ---------- */
+
+  function renderProduced() {
+    var list = $('#produced-list');
+    var shows = SITE.produced || [];
+    if (!list || !shows.length) return;
+    list.innerHTML = shows
+      .map(function (show) {
+        var d = parseDate(show.date);
+        var facts = [
+          d && MONTHS[d.getUTCMonth()] + ' ' + d.getUTCDate() + ', ' + d.getUTCFullYear(),
+          show.comics && show.comics + ' comics',
+          show.host && 'Host: ' + show.host
+        ].filter(Boolean).map(esc).join(' · ');
+        return (
+          '<li class="prod-card">' +
+          (show.poster
+            ? '<a class="prod-poster" href="' + esc(show.poster) + '" target="_blank" rel="noopener">' +
+              '<img src="' + esc(show.poster) + '" alt="Poster for Morris Secret Show #' + esc(show.number) + '" width="480" height="640" loading="lazy"></a>'
+            : '') +
+          '<div class="prod-body"><strong>#' + esc(show.number) + ' ' + esc(show.title) + '</strong>' +
+          '<p class="prod-facts">' + facts + '</p>' +
+          (show.blurb ? '<p>' + esc(show.blurb) + '</p>' : '') +
+          (show.recap ? '<p><a href="' + esc(show.recap) + '" target="_blank" rel="noopener">See the night</a></p>' : '') +
+          '</div></li>'
+        );
+      })
+      .join('');
+    var status = $('#produced-status');
+    if (status) status.textContent = shows.length + ' of ' + producedCount + ' show(s) on file';
   }
 
   /* ---------- clip library ---------- */
@@ -1281,6 +1334,7 @@
   renderPodcast();
   renderBookingFacts();
   renderShows();
+  renderProduced();
   renderClipLibrary();
   wireBookingForms();
   wireCopyButtons();

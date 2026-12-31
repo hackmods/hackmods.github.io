@@ -302,6 +302,7 @@ body.crt::after {
 
     .desktop-canvas--home,
     .desktop-canvas--shows,
+    .desktop-canvas--producer,
     .desktop-canvas--about {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -313,6 +314,8 @@ body.crt::after {
     .desktop-canvas--home #window-shorts,
     .desktop-canvas--home #window-tools,
     .desktop-canvas--shows #window-calendar,
+    .desktop-canvas--producer #window-producer,
+    .desktop-canvas--producer #window-log,
     .desktop-canvas--about #window-about,
     .desktop-canvas--about #window-facts {
         grid-column: 1 / -1;
@@ -1411,6 +1414,107 @@ button[type="submit"]:active {
         margin-bottom: 16px;
         font-size: 15px;
     }
+}
+
+/* PRODUCER.EXE — track record and show log */
+
+.content ul.stat-row {
+    list-style: none;
+    margin: 0 0 14px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.content ul.stat-row > li {
+    margin: 0;
+    padding: 8px 6px;
+    box-shadow: var(--bevel-status);
+    font-size: 13px;
+}
+
+.stat-row b {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 1.8rem;
+    line-height: 1.1;
+}
+
+.content ul.prod-grid {
+    list-style: none;
+    margin: 0 0 8px;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+}
+
+.content ul.prod-grid > li {
+    margin: 0;
+}
+
+.prod-card {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+}
+
+.prod-poster {
+    display: block;
+    background: #000;
+    box-shadow: var(--bevel-in);
+    padding: 2px;
+}
+
+.prod-poster img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: top;
+}
+
+.prod-body strong {
+    display: block;
+    margin-bottom: 2px;
+}
+
+.prod-body p {
+    margin: 0 0 4px;
+    font-size: 13px;
+}
+
+.prod-facts {
+    color: #333;
+}
+
+@media (min-width: 980px) {
+    .content ul.prod-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .prod-card {
+        grid-template-columns: minmax(0, 1fr);
+        align-content: start;
+        gap: 8px;
+    }
+}
+
+#window-booking select {
+    display: block;
+    width: 100%;
+    margin: 1px 1px 10px;
+}
+
+.hero-award a {
+    font-weight: bold;
+}
+
+.show-body .show-off {
+    color: #a00000;
 }
 
 .bio-block {

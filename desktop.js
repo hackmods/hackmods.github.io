@@ -35,7 +35,7 @@
 
   function pageBase() {
     var path = window.location.pathname || '';
-    if (path.indexOf('clips.html') !== -1 || path.indexOf('shows.html') !== -1 || path.indexOf('about.html') !== -1) {
+    if (/(clips|shows|about|producer)\.html/.test(path)) {
       return 'index.html';
     }
     return '';
@@ -1071,6 +1071,7 @@
       startLink(homeHref('#window-shorts'), 'phone', 'Shorts Player') +
       startLink('shows.html', 'calendar', 'Show Calendar') +
       startLink('about.html', 'doc', 'About / Press Kit') +
+      startLink('producer.html', 'clipboard', 'Produce a Show') +
       startLink(homeHref('#window-tools'), 'computer', 'My Shows &amp; Tools') +
       startLink('shows.html#window-booking', 'mail', 'Book Ryan') +
       '<div class="start-sep" role="separator"></div>' +
@@ -2725,6 +2726,7 @@
     var file = href.split('#')[0];
     if (file.indexOf('clips.html') !== -1) return true;
     if (file.indexOf('about.html') !== -1) return true;
+    if (file.indexOf('producer.html') !== -1) return true;
     if (file.indexOf('shows.html') !== -1 && href.indexOf('#') === -1) return true;
     return false;
   }
