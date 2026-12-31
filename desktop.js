@@ -156,7 +156,7 @@
   function defaultWidthForWindow(el) {
     if (el.id === 'window-shorts') return 640;
     if (el.classList.contains('window-wide')) return 620;
-    if (el.classList.contains('window-hero')) return 420;
+    if (el.classList.contains('window-hero')) return 720;
     if (el.classList.contains('window-narrow')) return 300;
     if (el.classList.contains('window-media')) return 520;
     if (el.id === 'widget-solitaire') return 560;
@@ -184,7 +184,7 @@
     var typeMax = 720;
     if (el.id === 'window-shorts') typeMax = 680;
     else if (el.classList.contains('window-wide')) typeMax = 720;
-    else if (el.classList.contains('window-hero')) typeMax = 520;
+    else if (el.classList.contains('window-hero')) typeMax = 820;
     else if (el.classList.contains('window-narrow')) typeMax = 380;
     else if (el.classList.contains('window-media')) typeMax = 640;
     else if (el.id === 'widget-solitaire') typeMax = 640;
@@ -751,7 +751,7 @@
   }
 
   function estimateWindowHeight(el) {
-    if (el.id === 'window-bio') return 480;
+    if (el.id === 'window-bio') return 640;
     if (el.id === 'window-nav') return 420;
     if (el.id === 'window-shorts') return 520;
     if (el.id === 'window-tools') return 460;
@@ -1011,6 +1011,49 @@
     o.stop(now + dur + 0.02);
   }
 
+  function drumHit(ctx, when, from, to, dur) {
+    var o = ctx.createOscillator();
+    var g = ctx.createGain();
+    o.frequency.setValueAtTime(from, when);
+    o.frequency.exponentialRampToValueAtTime(to, when + dur);
+    g.gain.setValueAtTime(masterVolume * 0.9, when);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+    o.connect(g);
+    g.connect(ctx.destination);
+    o.start(when);
+    o.stop(when + dur + 0.02);
+  }
+
+  function noiseHit(ctx, when, dur, cutoff, level) {
+    var buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * dur), ctx.sampleRate);
+    var data = buffer.getChannelData(0);
+    for (var i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    var src = ctx.createBufferSource();
+    var filter = ctx.createBiquadFilter();
+    var g = ctx.createGain();
+    src.buffer = buffer;
+    filter.type = 'highpass';
+    filter.frequency.value = cutoff;
+    g.gain.setValueAtTime(masterVolume * level, when);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+    src.connect(filter);
+    filter.connect(g);
+    g.connect(ctx.destination);
+    src.start(when);
+  }
+
+  /** Ba-dum-tss. */
+  function playRimshot() {
+    var ctx = masterVolume > 0 && ensureAudio();
+    if (!ctx) return;
+    var now = ctx.currentTime + 0.02;
+    drumHit(ctx, now, 230, 120, 0.14);
+    noiseHit(ctx, now, 0.09, 1800, 0.35);
+    drumHit(ctx, now + 0.15, 150, 65, 0.22);
+    noiseHit(ctx, now + 0.36, 0.95, 6500, 0.4);
+    noiseHit(ctx, now + 0.36, 0.07, 2500, 0.4);
+  }
+
   function startSaberHum(color) {
     stopSaberHum();
     var ctx = ensureAudio();
@@ -1106,6 +1149,7 @@
       '<button type="button" class="start-item" data-open="volume">Sound</button>' +
       '<button type="button" class="start-item" data-reset-desktop>Reset Desktop</button>' +
       '</div></div>' +
+      '<button type="button" class="start-item" data-shell="heckle">' + startIco('heckle') + 'Heckle Ryan…</button>' +
       '<button type="button" class="start-item" data-shell="about">' + startIco('info') + 'About COMEDY.EXE</button>' +
       '<div class="start-sep" role="separator"></div>' +
       '<button type="button" class="start-item" data-shell="shutdown">' + startIco('computer') + 'Shut Down…</button>' +
@@ -1266,6 +1310,7 @@
     var tray = taskbar.querySelector('.system-tray');
     if (tray) {
       tray.innerHTML =
+        '<button type="button" class="tray-btn" id="tray-rimshot" title="Rimshot" aria-label="Rimshot" data-icon="drum" data-rimshot>🥁</button>' +
         '<button type="button" class="tray-btn" id="tray-volume" title="Volume" aria-label="Volume" data-icon="speaker">🔊</button>' +
         '<button type="button" class="tray-btn" id="tray-github" title="Hackmods" aria-label="Hackmods" data-icon="terminal">⌘</button>' +
         '<button type="button" class="tray-clock" id="clock" title="Clock">12:00 PM</button>';
@@ -1330,8 +1375,8 @@
       if (shell && window.Win95) {
         e.preventDefault();
         closeMenu();
-        if (shell.getAttribute('data-shell') === 'about') window.Win95.about();
-        else window.Win95.shutdown();
+        var action = window.Win95[shell.getAttribute('data-shell')];
+        if (action) action();
         return;
       }
       var t = e.target.closest('[data-open]');
@@ -1567,7 +1612,7 @@
     if (!slider) return;
     slider.addEventListener('input', function () {
       masterVolume = Number(slider.value) / 100;
-      if (status) status.textContent = 'Volume: ' + slider.value + '% — widget beeps & saber hum';
+      if (status) status.textContent = 'Volume: ' + slider.value + '% — rimshots, widget beeps & saber hum';
       if (saberGain) saberGain.gain.value = masterVolume * 0.04;
       document.querySelectorAll('iframe').forEach(function (frame) {
         try {
@@ -2959,6 +3004,7 @@
       openWidget: openWidget,
       resetDesktop: resetDesktop,
       beep: playBeep,
+      rimshot: playRimshot,
       closeMenu: function () {
         var menu = document.getElementById('start-menu');
         var btn = document.getElementById('start-btn');

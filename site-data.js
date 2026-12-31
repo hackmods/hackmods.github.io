@@ -11,6 +11,8 @@
  *   New short?          Add it to `shorts` (best ones first — the first plays on the home page).
  *   New podcast ep?     Add it to the top of `podcast.episodes`.
  *
+ *   New heckle comeback? Add it to `heckles`. Keep the last one last: it offers a show.
+ *
  * Video ids are the part after `watch?v=` (or `/shorts/`) in the YouTube URL.
  */
 window.SITE = {
@@ -347,6 +349,22 @@ window.SITE = {
     'THE GREEN ROOM PODCAST',
     'STAND-UP IN VR',
     'GITHUB.COM/HACKMODS',
+    'NO CLICKBAIT',
+    'STILL GETTING IT',
+    'CAN I GET A HOYA',
     'SUPPORT LOCAL COMEDY'
+  ],
+
+  /*
+   * What the Heckle button says back, in order. {next} is the next set number.
+   * icon: 'error', 'warn' or 'info'. The last line gets the "Get my own show" button.
+   */
+  heckles: [
+    { title: 'Heckle failed', icon: 'error', text: 'Ryan has a microphone. You have a mouse.' },
+    { title: 'Heckle received', icon: 'info', text: 'Thank you. This has been filed as material for set #{next}.' },
+    { title: 'HECKLER.EXE', icon: 'error', text: 'This heckler has performed an illegal operation and will be roasted.' },
+    { title: 'Low memory', icon: 'warn', text: 'There is not enough memory to finish your sentence. Close some drinks and try again.' },
+    { title: 'Forwarding heckle', icon: 'info', text: 'Your heckle has been passed to Gary the puppet. Gary is not as nice.' },
+    { title: 'Heckle limit reached', icon: 'warn', text: 'You clearly have a lot to say. Would you like your own show?' }
   ]
 };

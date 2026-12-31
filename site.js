@@ -215,6 +215,18 @@
       '.kssgssk.k..k...', '.kkkkssk...k....', '.....ksk..k.....', '......kk........',
       '................', '................', '................', '................'
     ],
+    drum: [
+      '.oo..........oo.', '..oo........oo..', '...oo......oo...', '....oo....oo....',
+      '..kkkkokkokkkk..', '.kwwwwwwwwwwwwk.', '.kkwwwwwwwwwwkk.', '.krkkkkkkkkkkrk.',
+      '.kyrrryyrrryyrk.', '.kryryrryryrryk.', '.krryrrrryrrrrk.', '.kyyyyyyyyyyyyk.',
+      '.kkrrrrrrrrrrkk.', '..kkkkkkkkkkkk..', '................', '................'
+    ],
+    heckle: [
+      '................', '..kkkkkkkkkkkk..', '.kwwwwwwwwwwwwk.', '.kwwwwwrrwwwwwk.',
+      '.kwwwwwrrwwwwwk.', '.kwwwwwrrwwwwwk.', '.kwwwwwrrwwwwwk.', '.kwwwwwwwwwwwwk.',
+      '.kwwwwwrrwwwwwk.', '.kwwwwwwwwwwwwk.', '..kkkwwkkkkkkk..', '....kwwk........',
+      '....kwk.........', '....kk..........', '................', '................'
+    ],
     info: [
       '................', '.....kkkkkk.....', '...kkwwwwwwkk...', '..kwwwwbbwwwwk..',
       '.kwwwwwbbwwwwwk.', '.kwwwwwwwwwwwwk.', 'kwwwwwbbbwwwwwwk', 'kwwwwwwbbwwwwwwk',
@@ -584,7 +596,7 @@
     if (!items.length) return;
     var run = items
       .map(function (item) {
-        return '<span>' + esc(item) + '</span><span class="marquee-sep">◆</span>';
+        return '<span>' + esc(item) + '</span><span class="marquee-sep">⚡\uFE0E</span>';
       })
       .join('');
     // Enough copies to overflow any viewport, in two identical halves so -50% loops cleanly.
@@ -1301,6 +1313,69 @@
     });
   }
 
+  /* ---------- the stage ---------- */
+
+  var applauseTimer = null;
+  var heckleCount = 0;
+
+  function rimshot() {
+    if (window.ComedyDesktop && window.ComedyDesktop.rimshot) window.ComedyDesktop.rimshot();
+    $$('.stage .frame').forEach(function (frame) {
+      frame.classList.remove('is-swinging');
+      void frame.offsetWidth; // restart the swing if it is already going
+      frame.classList.add('is-swinging');
+    });
+    // The sign waits for the cymbal.
+    clearTimeout(applauseTimer);
+    applauseTimer = setTimeout(function () {
+      $$('.applause').forEach(function (sign) { sign.classList.add('is-lit'); });
+      applauseTimer = setTimeout(function () {
+        $$('.applause').forEach(function (sign) { sign.classList.remove('is-lit'); });
+      }, 1800);
+    }, 360);
+  }
+
+  /** Works through SITE.heckles in order, then offers the heckler a show of their own. */
+  function heckle() {
+    var lines = SITE.heckles || [];
+    if (!lines.length) return;
+    var line = lines[heckleCount % lines.length];
+    var isLast = heckleCount % lines.length === lines.length - 1;
+    heckleCount++;
+    msgbox({
+      title: line.title,
+      icon: line.icon || 'heckle',
+      html: '<p>' + esc(line.text.replace('{next}', setCount + 1)) + '</p>',
+      buttons: isLast
+        ? [
+            { label: 'Get my own show', action: function () { window.location.href = 'producer.html#window-booking'; } },
+            { label: 'Sit back down', primary: true, action: rimshot }
+          ]
+        : [{ label: 'Heckle again', action: heckle }, { label: 'Sit down', primary: true }]
+    });
+  }
+
+  function wireStage() {
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest) return;
+      if (e.target.closest('[data-rimshot]')) rimshot();
+      else if (e.target.closest('[data-heckle]')) heckle();
+    });
+
+    if (reducedMotion() || !window.matchMedia('(hover: hover)').matches) return;
+    $$('[data-stage]').forEach(function (stage) {
+      stage.addEventListener('pointermove', function (e) {
+        var box = stage.getBoundingClientRect();
+        stage.style.setProperty('--sx', Math.round(e.clientX - box.left) + 'px');
+        stage.style.setProperty('--sy', Math.round(e.clientY - box.top) + 'px');
+      });
+      stage.addEventListener('pointerleave', function () {
+        stage.style.removeProperty('--sx');
+        stage.style.removeProperty('--sy');
+      });
+    });
+  }
+
   /* ---------- window focus ---------- */
 
   function wireActiveWindow() {
@@ -1325,6 +1400,7 @@
     activate: activate,
     msgbox: msgbox,
     about: aboutDialog,
+    heckle: heckle,
     shutdown: shutdownDialog,
     boot: boot
   };
@@ -1344,6 +1420,7 @@
   wireBookingForms();
   wireCopyButtons();
   wireActiveWindow();
+  wireStage();
   animateCounters();
   boot(false);
 

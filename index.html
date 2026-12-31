@@ -142,27 +142,67 @@
     <div class="window window-hero" id="window-bio" data-icon="mic">
         <div class="title-bar"><span>RYAN_MORRIS.EXE</span></div>
         <div class="content hero">
-            <div class="headshot-box">
-                <img src="RyanMorrisSquare.jpg" alt="Headshot of stand-up comedian Ryan Morris" width="160" height="160">
+            <div class="stage" data-stage>
+                <div class="frame">
+                    <button type="button" class="headshot-box" data-rimshot aria-label="Ryan Morris on stage. Press for a rimshot.">
+                        <img src="RyanMorrisSquare.jpg" alt="Headshot of stand-up comedian Ryan Morris" width="186" height="238">
+                    </button>
+                    <a class="plaque" href="clips.html?v=ZqImdPzczTc"><b>Best Physical Act</b> Niagara Comedy Awards 2026</a>
+                </div>
+                <div class="stage-copy">
+                    <span class="applause" aria-hidden="true">Applause</span>
+                    <h1>RYAN MORRIS</h1>
+                    <p class="hero-tagline" data-bind="tagline">I don’t repeat jokes, I repeat mistakes.</p>
+                    <a class="next-show" id="next-show" href="shows.html" hidden></a>
+                    <div class="crowd-controls" role="group" aria-label="Crowd controls">
+                        <button type="button" class="btn" data-rimshot><span data-icon="drum" aria-hidden="true">🥁</span>Rimshot</button>
+                        <button type="button" class="btn" data-heckle><span data-icon="heckle" aria-hidden="true">💬</span>Heckle Ryan</button>
+                    </div>
+                </div>
             </div>
-            <h1>RYAN MORRIS</h1>
-            <p class="hero-tagline" data-bind="tagline">I don’t repeat jokes, I repeat mistakes.</p>
-            <a class="next-show" id="next-show" href="shows.html" hidden></a>
-            <p class="lead">Niagara Falls stand-up comedian bringing unhinged crowd work, experimental anti-comedy, and the absolute worst dad-life advice on the internet. No polished, network-safe special here — this is a running archive of raw Canadian indie comedy, filmed live and numbered one set at a time.</p>
-            <p class="hero-award"><a href="clips.html?v=ZqImdPzczTc">Best Physical Act, Niagara Comedy Awards 2026</a></p>
-            <p class="hero-producer">Ryan also <strong>produces and manages comedy shows in Niagara</strong>, including <span data-bind="produced">8</span> editions of the <a href="https://morrissecretshow.com/" target="_blank" rel="noopener">Morris Secret Show</a>, and builds the tools that run them. <a href="producer.html">Get a show at your venue</a>.</p>
-            <p class="hero-count">
-                <span class="visitor-counter" data-bind="sets-padded" data-count-up>000154</span>
-                <span>sets filmed, numbered and reviewed — the way a programmer ships code.</span>
-            </p>
             <div class="btn-row">
-                <a class="btn" href="https://www.youtube.com/@RyanMorrisComedy?sub_confirmation=1">Subscribe on YouTube</a>
-                <a class="btn" href="https://www.instagram.com/ryanmorriscomedy/">Instagram</a>
-                <a class="btn" href="clips.html">Clips</a>
-                <a class="btn" href="shows.html">Shows</a>
                 <a class="btn btn-primary" href="#window-bookers">Book Ryan</a>
                 <a class="btn btn-primary" href="producer.html">Produce a show</a>
+                <a class="btn" href="clips.html">Clips</a>
+                <a class="btn" href="shows.html">Shows</a>
+                <a class="btn" href="https://www.youtube.com/@RyanMorrisComedy?sub_confirmation=1">Subscribe on YouTube</a>
+                <a class="btn" href="https://www.instagram.com/ryanmorriscomedy/">Instagram</a>
             </div>
+            <div class="hero-body">
+                <div>
+                    <p class="lead">Niagara Falls stand-up comedian bringing unhinged crowd work, experimental anti-comedy, and the absolute worst dad-life advice on the internet. No polished, network-safe special here — this is a running archive of raw Canadian indie comedy, filmed live and numbered one set at a time.</p>
+                    <p class="hero-producer">Ryan also <strong>produces and manages comedy shows in Niagara</strong>, including <span data-bind="produced">8</span> editions of the <a href="https://morrissecretshow.com/" target="_blank" rel="noopener">Morris Secret Show</a>, and builds the tools that run them. <a href="producer.html">Get a show at your venue</a>.</p>
+                </div>
+                <p class="hero-count">
+                    <span class="visitor-counter" data-bind="sets-padded" data-count-up>000154</span>
+                    <span>sets filmed, numbered and reviewed — the way a programmer ships code.</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="window window-wide" id="window-shorts" data-icon="phone">
+        <div class="title-bar"><span>GREATEST_HITS.EXE — Shorts</span></div>
+        <div class="content">
+            <h2>Start here: the greatest hits</h2>
+            <p class="muted">The most-watched moments, sixty seconds at a time — roasts, puppets, and crowd work going sideways.</p>
+            <div class="shorts-layout">
+                <div>
+                    <ul class="shorts-list" id="shorts-list" role="listbox" aria-label="Ryan Morris YouTube Shorts">
+                        <li><a href="https://www.youtube.com/@RyanMorrisComedy/shorts">Watch the Shorts feed on YouTube</a></li>
+                    </ul>
+                </div>
+                <div class="shorts-player">
+                    <h3 id="short-title">Shorts</h3>
+                    <div class="short-frame" id="short-frame"></div>
+                </div>
+            </div>
+            <p class="transport">
+                <a class="btn" href="https://www.youtube.com/@RyanMorrisComedy/shorts">All Shorts on YouTube</a>
+                <a class="btn" href="https://www.youtube.com/playlist?list=PLY2zp5JNUtbRCOnavzzDyXgah3_j7du-L">Shorts playlist</a>
+                <a class="btn" href="clips.html">Full set archive</a>
+            </p>
+            <div class="status-bar"><span class="status-field" id="shorts-status">Shorts</span></div>
         </div>
     </div>
 
@@ -240,31 +280,6 @@
                 <a class="btn" href="producer.html#window-log">Show log &amp; posters</a>
             </p>
             <div class="status-bar"><span class="status-field">5 object(s)</span><span class="status-field">Made in Niagara</span></div>
-        </div>
-    </div>
-
-    <div class="window window-wide" id="window-shorts" data-icon="phone">
-        <div class="title-bar"><span>GREATEST_HITS.EXE — Shorts</span></div>
-        <div class="content">
-            <h2>Start here: the greatest hits</h2>
-            <p class="muted">The most-watched moments, sixty seconds at a time — roasts, puppets, and crowd work going sideways.</p>
-            <div class="shorts-layout">
-                <div>
-                    <ul class="shorts-list" id="shorts-list" role="listbox" aria-label="Ryan Morris YouTube Shorts">
-                        <li><a href="https://www.youtube.com/@RyanMorrisComedy/shorts">Watch the Shorts feed on YouTube</a></li>
-                    </ul>
-                </div>
-                <div class="shorts-player">
-                    <h3 id="short-title">Shorts</h3>
-                    <div class="short-frame" id="short-frame"></div>
-                </div>
-            </div>
-            <p class="transport">
-                <a class="btn" href="https://www.youtube.com/@RyanMorrisComedy/shorts">All Shorts on YouTube</a>
-                <a class="btn" href="https://www.youtube.com/playlist?list=PLY2zp5JNUtbRCOnavzzDyXgah3_j7du-L">Shorts playlist</a>
-                <a class="btn" href="clips.html">Full set archive</a>
-            </p>
-            <div class="status-bar"><span class="status-field" id="shorts-status">Shorts</span></div>
         </div>
     </div>
 
@@ -461,7 +476,7 @@
         <div class="content">
             <h2>Bookings &amp; inquiries</h2>
             <p>Booking Ryan for a set? Tell him the night, the room, and what you have in mind. Want a whole show at your venue? <a href="producer.html">Start here</a>.</p>
-            <p class="muted">(No heckling through the contact form. It’s been tried.)</p>
+            <p class="muted">(No heckling through the contact form. It’s been tried. <button type="button" class="linkish" data-heckle>Use the proper channel</button>.)</p>
             <form action="https://formspree.io/f/mdaanbzk" method="POST" data-booking>
                 <label for="name"><strong>Name/Club:</strong></label>
                 <input id="name" type="text" name="name" autocomplete="name" required>
