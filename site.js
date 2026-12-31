@@ -1451,7 +1451,9 @@
           '<span class="seat-boo" aria-hidden="true">BOO!</span>';
         row.appendChild(seat);
       });
+      wireSeatKeys(row);
     }
+    if (!(SITE.heckles || []).length) $$('[data-heckle]').forEach(function (btn) { btn.hidden = true; });
 
     var wall = $('#wall-posters');
     if (wall) {
@@ -1463,6 +1465,28 @@
         })
         .join('');
     }
+  }
+
+  /** One Tab stop for the whole row; the arrow keys move along it. */
+  function wireSeatKeys(row) {
+    var seats = $$('.seat', row);
+    function pick(seat) {
+      seats.forEach(function (other) { other.tabIndex = other === seat ? 0 : -1; });
+    }
+    pick(seats[0]);
+    row.addEventListener('focusin', function (e) {
+      var seat = e.target.closest('.seat');
+      if (seat) pick(seat);
+    });
+    row.addEventListener('keydown', function (e) {
+      var shown = seats.filter(function (seat) { return seat.offsetWidth; });
+      var at = shown.indexOf(document.activeElement);
+      if (at === -1) return;
+      var next = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: shown.length - 1 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      shown[(next + shown.length) % shown.length].focus();
+    });
   }
 
   function randomSeat() {
@@ -1485,6 +1509,7 @@
   function rimshot() {
     if (window.ComedyDesktop && window.ComedyDesktop.rimshot) window.ComedyDesktop.rimshot();
     $$('.stage .frame').forEach(function (frame) { flash(frame, 'is-swinging', 1000); });
+    flash($('#tray-rimshot'), 'is-hit', 700);
     // The sign and the laugh wait for the cymbal.
     clearTimeout(applauseTimer);
     applauseTimer = setTimeout(function () {

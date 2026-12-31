@@ -849,8 +849,19 @@ textarea {
     transition: transform 0.2s ease-out;
 }
 
+/* The drum in the tray jumps, so it answers on pages with no stage and with the sound off */
+.tray-btn.is-hit .px-icon {
+    animation: hop 0.18s steps(3) 3;
+}
+
 /* Secret Show posters taped to the producer page's wall */
-.wall-posters {
+.wall-posters,
+.wall-posters:empty,
+.front-row:empty {
+    display: none;
+}
+
+.crowd-controls .btn[hidden] {
     display: none;
 }
 
@@ -2510,7 +2521,8 @@ button[type="submit"]:active {
     }
 
     .seat.is-heckling .seat-art,
-    .stage.is-laughing .seat-art {
+    .stage.is-laughing .seat-art,
+    .tray-btn.is-hit .px-icon {
         animation: none;
     }
 
