@@ -114,7 +114,9 @@
   var PALETTE = {
     k: '#000000', w: '#ffffff', g: '#808080', s: '#c0c0c0', n: '#000080', b: '#0000ff',
     c: '#00ffff', t: '#008080', r: '#ff0000', m: '#800000', y: '#ffff00', o: '#808000',
-    l: '#00ff00', d: '#008000'
+    l: '#00ff00', d: '#008000',
+    h: '#eab38a', a: '#9a6530', e: '#6e431c', i: '#d2a56a', j: '#a87c44',
+    p: '#ff7ac0', q: '#ffd6ec', u: '#9440d0', v: '#2a3fa0', x: '#4b4a9c'
   };
 
   // 16×16, one character per pixel, '.' is transparent.
@@ -247,12 +249,84 @@
     ]
   };
 
-  var iconCache = {};
+  // The front row: 16×16 from behind, plus the pixels that change when they turn round.
+  var CAST = {
+    bill: {
+      back: [
+        '................', '.....bbbbbb.....', '....bbbbbbbb....', 'ww.bbbbbbbbbb.ww',
+        'wwwbbbbbbbbbbwww', '.wwbbbbbbbbbbww.', '...bbbbbbbbbb...', '....bbbbbbbb....',
+        '....hhhhhhhh....', '....hhhhhhhh....', '.....hhhhhh.....', '..vvvvvvvvvvvv..',
+        '.vvrrvvvvvvrrvv.', 'vvwwrrvvvvrrwwvv', 'vvvvwwrrrrwwvvvv', 'vvvvvvwwwwvvvvvv'
+      ],
+      face: ['5,6hhhhhh', '4,7hhhhhhhh', '6,7k', '9,7k', '6,9kkkk']
+    },
+    fairy: {
+      back: [
+        '................', '......hhhh......', '.....hhhhhh.....', '....hhhhhhhh....',
+        '....hhhhhhhh....', '....hhhhhhhh....', '.pp.hhhhhhhh.pp.', 'pqqp.hhhhhh.pqqp',
+        'pqqqp.hhhh.pqqqp', 'pqqqqpwwwwpqqqqp', '.pqqqqqwwqqqqqp.', '..pqqqqwwqqqqp..',
+        '.pqqqpwwwwpqqqp.', 'pqqqpwwwwwwpqqqp', '.ppp.wwwwww.ppp.', '...pppppppppp...'
+      ],
+      face: ['5,4kk', '9,4kk', '7,4kk', '6,7kkkk', '6,10wwww', '5,11wwwwww', '6,11bb', '8,11bb']
+    },
+    gary: {
+      back: [
+        '................', '.....yyyyyy.....', '....yyyyyyyy....', '...yyyyyyyyyy...',
+        '...yyyyyyyyyy...', '...yyyyyyyyyy...', '...yyyyyyyyyy...', '....yyyyyyyy....',
+        '.....yyyyyy.....', '......uuuu......', '.yy.uuuuuuuu.yy.', '.yyuuuuuuuuuuyy.',
+        '..uuuuuuuuuuuu..', '....uuuuuuuu....', '....uuuuuuuu....', '....uuuuuuuu....'
+      ],
+      face: ['5,2ww', '9,2ww', '5,3wk', '9,3kw', '4,5rrrrrrrr', '4,6rmmmmmmr', '5,7rrrrrr']
+    },
+    owl: {
+      back: [
+        '................', '..aa........aa..', '..aaa......aaa..', '..aaaaaaaaaaaa..',
+        '..aaaaaaaaaaaa..', '..aaaaaaaaaaaa..', '..aaaaaaaaaaaa..', '..aaaaaaaaaaaa..',
+        '...aaaaaaaaaa...', '..eaaaaaaaaaae..', '.eeaeaeaeaeaeee.', '.eeaaeaaeaaeaee.',
+        '.eeaeaeaeaeaeee.', '.eeaaeaaeaaeaee.', '..eaaaaaaaaaae..', '...aaaaaaaaaa...'
+      ],
+      face: ['4,4www', '9,4www', '3,5wwwww', '8,5wwwww', '5,5k', '10,5k', '4,6www', '9,6www', '7,7yy', '7,8yy', '5,10iiiiii', '5,11iiiiii', '5,12iiiiii', '6,13iiii']
+    },
+    ghost: {
+      back: [
+        '................', '.....wwwwww.....', '....wwwwwwww....', '...wwwwwwwwws...',
+        '...wwwwwwwwws...', '...wwwwwwwwws...', '...wwwwwwwwws...', '...wwwwwwwwws...',
+        '..wwwwwwwwwwws..', '..wwwwwwwwwwws..', '..wwwwwwwwwwws..', '..wwwwwwwwwwws..',
+        '..wwwwwwwwwwws..', '..wwwwwwwwwwws..', '..wwwwwwwwwwws..', '..wwwwwwwwwwws..'
+      ],
+      face: ['5,4kk', '9,4kk', '5,5kk', '9,5kk', '7,7kk', '6,8kkkk', '7,9kk']
+    },
+    ford: {
+      back: [
+        '................', '.....vvvvvv.....', '....vvvvvvvv....', '....vvvvvvvv....',
+        '....vvvvvvvv....', '....iiiiiiii....', '...hhhhhhhhhh...', '...hhhhhhhhhh...',
+        '....hhhhhhhh....', '....hhhhhhhh....', '....wwwwwwww....', '..xxxxxxxxxxxx..',
+        '.xxxxxxxxxxxxxx.', 'xxxxxxxxxxxxxxxx', 'xxxxxxxxxxxxxxxx', 'xxxxxxxxxxxxxxxx'
+      ],
+      face: ['3,4kkkkkkkkkk', '4,5hhhhhhhh', '6,6k', '9,6k', '6,8kkkk', '6,11wwww', '7,11rr', '7,12rr', '7,13rr', '7,14rr']
+    },
+    reindeer: {
+      back: [
+        '.i.i........i.i.', '.iii.i....i.iii.', '...iii....iii...', '....iaaaaaai....',
+        '...aaaaaaaaaa...', '.aaaaaaaaaaaaaa.', '..aaaaaaaaaaaa..', '...aaaaaaaaaa...',
+        '...aaaaaaaaaa...', '....aaaaaaaa....', '....aaaaaaaa....', '..aarrrrrrrraa..',
+        '.aaarrrrrrrraaa.', 'aaarrrrrrrrrraaa', 'aaarrrrrrrrrraaa', 'aaarrrrrrrrrraaa'
+      ],
+      face: ['5,5hhhhhh', '5,6hhhhhh', '5,7hhhhhh', '5,8hhhhhh', '6,9hhhh', '6,6k', '9,6k', '7,7rr', '6,9kkkk', '8,11a', '8,12a', '8,13a', '8,14a']
+    },
+    bag: {
+      back: [
+        '................', '...i.ii.ii.ii...', '...iiiiiiiiij...', '...iiiiiiiiij...',
+        '...jjjjjjjjjj...', '...iiiiiiiiij...', '...iiiiiiiiij...', '...iiiiiiiiij...',
+        '...iiiiiiiiij...', '...iiiiiiiiij...', '...iiiiiiiiij...', '...iiiiiiiiij...',
+        '...iiiiiiiiij...', '...iiiiiiiiij...', '...iiiiiiiiij...', '...iiiiiiiiij...'
+      ],
+      face: ['5,6kk', '8,6kk', '5,7kk', '8,7kk', '4,9k', '10,9k', '5,10kkkkk']
+    }
+  };
 
-  function iconUrl(name) {
-    if (iconCache[name]) return iconCache[name];
-    var rows = ICONS[name];
-    if (!rows) return '';
+  /** Rows of palette letters to a data URL. */
+  function pixelUrl(rows) {
     var canvas = document.createElement('canvas');
     canvas.width = 16;
     canvas.height = 16;
@@ -266,7 +340,27 @@
         ctx.fillRect(x, y, 1, 1);
       }
     });
-    iconCache[name] = canvas.toDataURL();
+    return canvas.toDataURL();
+  }
+
+  /** Apply 'x,yPIXELS' patches to a character's back to get their face. */
+  function facingYou(character) {
+    var rows = character.back.slice();
+    character.face.forEach(function (patch) {
+      var m = /^(\d+),(\d+)([a-z]+)$/.exec(patch);
+      var x = Number(m[1]);
+      var y = Number(m[2]);
+      rows[y] = rows[y].slice(0, x) + m[3] + rows[y].slice(x + m[3].length);
+    });
+    return rows;
+  }
+
+  var iconCache = {};
+
+  function iconUrl(name) {
+    if (iconCache[name]) return iconCache[name];
+    if (!ICONS[name]) return '';
+    iconCache[name] = pixelUrl(ICONS[name]);
     return iconCache[name];
   }
 
@@ -448,6 +542,7 @@
       document.removeEventListener('keydown', finish, true);
       endBootHold();
       screen.classList.add('is-leaving');
+      openCurtain();
       setTimeout(function () {
         screen.remove();
       }, 260);
@@ -1318,17 +1413,83 @@
   var applauseTimer = null;
   var heckleCount = 0;
 
+  /** Add a class for a while, restarting it if it is already on. */
+  function flash(el, name, ms) {
+    if (!el) return;
+    el.classList.remove(name);
+    void el.offsetWidth;
+    el.classList.add(name);
+    clearTimeout(el['_' + name]);
+    el['_' + name] = setTimeout(function () { el.classList.remove(name); }, ms);
+  }
+
+  function buildStages() {
+    $$('[data-stage]').forEach(function (stage) {
+      ['beam', 'crowd'].forEach(function (name) {
+        var layer = document.createElement('i');
+        layer.className = name;
+        layer.setAttribute('aria-hidden', 'true');
+        if (name === 'beam') stage.insertBefore(layer, stage.firstChild);
+        else stage.appendChild(layer);
+      });
+    });
+
+    var row = $('#front-row');
+    if (row && SITE.frontRow) {
+      SITE.frontRow.forEach(function (guest) {
+        var art = CAST[guest.art];
+        var clip = findClipById(guest.clip);
+        if (!art || !clip) return;
+        var seat = document.createElement('a');
+        seat.className = 'seat';
+        seat.href = 'clips.html?v=' + encodeURIComponent(clip.id);
+        seat.setAttribute('aria-label', guest.name + ' in the front row. Watch: ' + clip.title);
+        seat.style.setProperty('--back', 'url(' + pixelUrl(art.back) + ')');
+        seat.style.setProperty('--face', 'url(' + pixelUrl(facingYou(art)) + ')');
+        seat.innerHTML =
+          '<span class="seat-art"></span><span class="seat-name">' + esc(guest.name) + '</span>' +
+          '<span class="seat-boo" aria-hidden="true">BOO!</span>';
+        row.appendChild(seat);
+      });
+    }
+
+    var wall = $('#wall-posters');
+    if (wall) {
+      wall.innerHTML = (SITE.produced || [])
+        .filter(function (show) { return show.poster; })
+        .slice(0, 3)
+        .map(function (show) {
+          return '<span><img src="' + esc(show.poster) + '" alt="" width="480" height="640"></span>';
+        })
+        .join('');
+    }
+  }
+
+  function randomSeat() {
+    var seats = $$('.seat').filter(function (seat) { return seat.offsetWidth; });
+    return seats[Math.floor(Math.random() * seats.length)];
+  }
+
+  /** Now and then somebody in the front row looks round to see who's behind them. */
+  function wireFidgeting() {
+    if (!$('.seat') || reducedMotion()) return;
+    setInterval(function () {
+      if (!document.hidden) flash(randomSeat(), 'is-looking', 1500);
+    }, 6000);
+  }
+
+  function openCurtain() {
+    if (!reducedMotion()) $$('[data-stage]').forEach(function (stage) { flash(stage, 'is-opening', 1600); });
+  }
+
   function rimshot() {
     if (window.ComedyDesktop && window.ComedyDesktop.rimshot) window.ComedyDesktop.rimshot();
-    $$('.stage .frame').forEach(function (frame) {
-      frame.classList.remove('is-swinging');
-      void frame.offsetWidth; // restart the swing if it is already going
-      frame.classList.add('is-swinging');
-    });
-    // The sign waits for the cymbal.
+    $$('.stage .frame').forEach(function (frame) { flash(frame, 'is-swinging', 1000); });
+    // The sign and the laugh wait for the cymbal.
     clearTimeout(applauseTimer);
     applauseTimer = setTimeout(function () {
       $$('.applause').forEach(function (sign) { sign.classList.add('is-lit'); });
+      $$('[data-stage]').forEach(function (stage) { flash(stage, 'is-laughing', 1800); });
       applauseTimer = setTimeout(function () {
         $$('.applause').forEach(function (sign) { sign.classList.remove('is-lit'); });
       }, 1800);
@@ -1342,6 +1503,7 @@
     var line = lines[heckleCount % lines.length];
     var isLast = heckleCount % lines.length === lines.length - 1;
     heckleCount++;
+    flash(randomSeat(), 'is-heckling', 2200);
     msgbox({
       title: line.title,
       icon: line.icon || 'heckle',
@@ -1366,12 +1528,20 @@
     $$('[data-stage]').forEach(function (stage) {
       stage.addEventListener('pointermove', function (e) {
         var box = stage.getBoundingClientRect();
-        stage.style.setProperty('--sx', Math.round(e.clientX - box.left) + 'px');
-        stage.style.setProperty('--sy', Math.round(e.clientY - box.top) + 'px');
+        var x = e.clientX - box.left;
+        var y = e.clientY - box.top;
+        // What hangs on the wall throws its shadow away from the light.
+        var hung = ($('.frame, .wall-posters', stage) || stage).getBoundingClientRect();
+        var awayX = (hung.left + hung.width / 2 - e.clientX) / 24;
+        var awayY = (hung.top + hung.height / 2 - e.clientY) / 24 + 5;
+        stage.style.setProperty('--sx', Math.round(x) + 'px');
+        stage.style.setProperty('--sy', Math.round(y) + 'px');
+        stage.style.setProperty('--px', ((x / box.width) * 2 - 1).toFixed(3));
+        stage.style.setProperty('--shx', Math.max(-14, Math.min(14, awayX)).toFixed(1) + 'px');
+        stage.style.setProperty('--shy', Math.max(3, Math.min(14, awayY)).toFixed(1) + 'px');
       });
       stage.addEventListener('pointerleave', function () {
-        stage.style.removeProperty('--sx');
-        stage.style.removeProperty('--sy');
+        ['--sx', '--sy', '--px', '--shx', '--shy'].forEach(function (name) { stage.style.removeProperty(name); });
       });
     });
   }
@@ -1420,7 +1590,9 @@
   wireBookingForms();
   wireCopyButtons();
   wireActiveWindow();
+  buildStages();
   wireStage();
+  wireFidgeting();
   animateCounters();
   boot(false);
 
