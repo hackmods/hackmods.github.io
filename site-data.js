@@ -14,6 +14,9 @@
  *   New character?      Swap a `clip` id in `frontRow`. Drawings live in CAST in site.js.
  *   New heckle comeback? Add it to `heckles`. Keep the last one last: it offers a show.
  *
+ * Then run `node tools/publish.js` before you commit. It gives visitors the new version
+ * straight away instead of up to four hours later, and updates the lists search engines read.
+ *
  * Video ids are the part after `watch?v=` (or `/shorts/`) in the YouTube URL.
  */
 window.SITE = {
@@ -294,7 +297,7 @@ window.SITE = {
    *     venue: 'Spotlight Comedy Club', city: 'St. Catharines, ON',
    *     tickets: 'https://…' }
    * `link` + `linkLabel` add a second button (the show's own site, say);
-   * `map` adds a Map button.
+   * `map` adds a Map button. `organizer` (if it isn’t you) and `free: true` go to search engines.
    *
    * Standing gigs use `weekday` (0 = Sunday … 6 = Saturday) instead of `date`;
    * the calendar works out the next one. `skip` lists weeks that are off.
@@ -305,6 +308,8 @@ window.SITE = {
       skip: ['2027-01-04'],
       time: '8:00 PM',
       title: 'The Laugh Lab',
+      organizer: 'Bomb Comedy Tour',
+      free: true,
       venue: 'Camp Cataract, 4317 Queen St',
       city: 'Niagara Falls, ON',
       note: 'The Bomb Comedy Tour’s Monday show. Free, 19+. Judges pick a top three and the crowd crowns a winner. Ryan is a regular, not a guarantee: lineups go up on Instagram.',
@@ -320,19 +325,19 @@ window.SITE = {
    */
   produced: [
     { number: 8, date: '2026-11-28', title: 'An Evening of Secret Laughs', host: 'Hannah Banana', comics: 13,
-      poster: 'made/posters/secret-show-8.jpg', recap: 'https://morrissecretshow.com/recap/2026-11-28',
+      poster: 'made/posters/secret-show-8.webp', recap: 'https://morrissecretshow.com/recap/2026-11-28',
       blurb: 'Thirteen comics and four hours of show. Christmas came early.' },
     { number: 7, date: '2026-10-30', title: 'The Purr-suit of Laughter', host: 'BJ Donnelly', comics: 16,
-      poster: 'made/posters/secret-show-7.jpg', recap: 'https://morrissecretshow.com/recap/2026-10-30',
+      poster: 'made/posters/secret-show-7.webp', recap: 'https://morrissecretshow.com/recap/2026-10-30',
       blurb: 'Sixteen comics, 66 crowd photos on the TV and 424 reactions from the room.' },
     { number: 6, date: '2026-09-11', title: 'An Evening of Secret Laughs', host: 'Dickie Lakeshore',
-      poster: 'made/posters/secret-show-6.jpg',
+      poster: 'made/posters/secret-show-6.webp',
       blurb: 'Comics in from the States, Hamilton, Brantford and Toronto. Sam Massengale closed and took the roof with him.' },
     { number: 5, date: '2026-05-23', title: 'Johnny Renton’s Birthday Bash', host: 'Ryan Morris',
-      poster: 'made/posters/secret-show-5.jpg',
+      poster: 'made/posters/secret-show-5.webp',
       blurb: 'Packed room, cake, Sean Creighton headlining, and a jam session that ran late.' },
     { number: 4, date: '2026-04-25', title: 'Round Four', host: 'Ryan Morris', comics: 19,
-      poster: 'made/posters/secret-show-4.jpg',
+      poster: 'made/posters/secret-show-4.webp',
       blurb: 'Nineteen comics on the bill, one first-ever set, and six pounds of meatballs gone.' }
   ],
 

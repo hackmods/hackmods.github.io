@@ -4,13 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ryan Morris | Niagara Stand-Up &amp; Comedy Producer | COMEDY.EXE</title>
+    <title>Ryan Morris | Niagara Falls Comedian &amp; Comedy Producer</title>
     <link rel="canonical" href="https://ryanmorris.ca/">
     <link rel="icon" href="./favicon.png" sizes="16x16">
     <link rel="apple-touch-icon" href="./apple-touch-icon.png">
     <meta name="msapplication-TileImage" content="./favicon.png">
-    <meta name="description" content="Ryan Morris is a Niagara Falls stand-up comedian who produces and manages comedy shows in Niagara. Crowd work, anti-comedy, dad-life rants, every set filmed, and what he’s made: the Morris Secret Show, Niagara Comedy, Roast Battle Tracker and Who’s Up.">
-    <meta name="keywords" content="Ryan Morris, Ryan Morris Comedy, Stand-up Comedy Niagara, Niagara Falls comedian, St. Catharines comedy, Southern Ontario Comedy, Laugh Lab, Bomb Comedy Tour, Buffalo Fan Bill, Niagara comedy producer, Niagara Comedy, Roast Battle Tracker, Who’s Up">
+    <meta name="description" content="Ryan Morris is a Niagara Falls stand-up comedian with 150+ filmed sets of crowd work, puppets and dad-life rants. Book him, or have him produce your show.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Ryan Morris">
 
@@ -38,7 +37,7 @@
             } catch (e) {}
         })(document.documentElement);
     </script>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=12bbf3ca">
 
     <script type="application/ld+json">
     {
@@ -59,6 +58,7 @@
           "alternateName": ["Ryan Morris Comedy", "RyanMorrisComedy"],
           "url": "https://ryanmorris.ca/",
           "image": "https://ryanmorris.ca/RyanMorrisSquare.jpg",
+          "knowsAbout": ["Stand-up comedy", "Crowd work", "Puppetry", "Comedy show production"],
           "jobTitle": ["Stand-up Comedian", "Comedy Producer"],
           "award": "Best Physical Act, Niagara Comedy Awards 2026",
           "description": "Niagara Falls stand-up comedian performing across Southern Ontario who also produces and manages comedy shows in Niagara. Tracks every set, records everything, and builds tools for comedy shows.",
@@ -73,17 +73,14 @@
             "https://www.youtube.com/@RyanMorrisComedy",
             "https://www.instagram.com/ryanmorriscomedy/",
             "https://x.com/RyanMorrisComedy",
+            "https://niagaracomedy.com/comedians/ryan-morris/",
             "https://github.com/hackmods",
-            "https://www.linkedin.com/in/ryanjamesmorris",
-            "https://niagaracomedy.com/",
-            "https://roastbattletracker.com/",
-            "https://whosup.me/",
-            "https://morrissecretshow.com/"
+            "https://www.linkedin.com/in/ryanjamesmorris"
           ],
           "contactPoint": {
             "@type": "ContactPoint",
             "contactType": "booking",
-            "url": "https://ryanmorris.ca/#window-booking"
+            "url": "https://ryanmorris.ca/book.html"
           }
         },
         {
@@ -132,6 +129,11 @@
 
 <body>
 
+    <div class="boot-screen" id="boot-screen" role="status" aria-label="Starting COMEDY.EXE" data-nosnippet>
+        <pre><span style="--i:0">HACKMODS BIOS v<b data-bind="bios">1.54</b>   (C) 1991 Morris Microsystems</span><span style="--i:1"></span><span style="--i:2">CPU: Dad-Life 486DX2-66 ................ OK</span><span style="--i:3">Memory test: <b data-bind="sets">154</b> sets ................. OK</span><span style="--i:4">Detecting primary mic .................. SM58</span><span style="--i:5">Detecting crowd ........................ 6 people, 1 heckler</span><span style="--i:6">Mounting NIAGARA: ...................... OK</span><span style="--i:7"></span><span style="--i:8">Starting COMEDY.EXE ...</span></pre>
+        <span class="boot-skip">Press any key to skip</span>
+    </div>
+
     <div class="marquee-container" aria-hidden="true">
         <div class="marquee-text" data-marquee-site>
           ⚡ RYAN MORRIS COMEDY ⚡ SET COUNT: 154 ⚡ BEST PHYSICAL ACT 2026 ⚡ NIAGARA FALLS ⚡ MONDAYS @ THE LAUGH LAB ⚡ CROWD WORK DISASTERS ⚡ DAD LIFE RANTS ⚡ THE GREEN ROOM PODCAST ⚡ SUPPORT LOCAL COMEDY ⚡
@@ -145,7 +147,7 @@
             <div class="stage" data-stage>
                 <div class="frame">
                     <button type="button" class="headshot-box" data-rimshot aria-label="Ryan Morris on stage. Press for a rimshot.">
-                        <img src="RyanMorrisSquare.jpg" alt="Headshot of stand-up comedian Ryan Morris" width="186" height="238">
+                        <img src="made/press/ryan-morris-comedian.webp" alt="Stand-up comedian Ryan Morris on stage with a microphone" width="480" height="640" fetchpriority="high">
                     </button>
                     <a class="plaque" href="clips.html?v=ZqImdPzczTc"><b>Best Physical Act</b> Niagara Comedy Awards 2026</a>
                 </div>
@@ -153,7 +155,7 @@
                     <span class="applause" aria-hidden="true">Applause</span>
                     <h1>RYAN MORRIS</h1>
                     <p class="hero-tagline" data-bind="tagline">I don’t repeat jokes, I repeat mistakes.</p>
-                    <a class="next-show" id="next-show" href="shows.html" hidden></a>
+                    <a class="next-show" id="next-show" href="shows.html" data-bind="next-show">Next show: Mondays, 8:00 PM — The Laugh Lab, Niagara Falls</a>
                     <div class="crowd-controls" role="group" aria-label="Crowd controls">
                         <button type="button" class="btn" data-rimshot><span data-icon="drum" aria-hidden="true">🥁</span>Rimshot</button>
                         <button type="button" class="btn" data-heckle><span data-icon="heckle" aria-hidden="true">💬</span>Heckle Ryan</button>
@@ -162,7 +164,7 @@
                 <div class="front-row" id="front-row" role="group" aria-label="The front row"></div>
             </div>
             <div class="btn-row">
-                <a class="btn btn-primary" href="#window-bookers">Book Ryan</a>
+                <a class="btn btn-primary" href="book.html">Book Ryan</a>
                 <a class="btn btn-primary" href="producer.html">Produce a show</a>
                 <a class="btn" href="clips.html">Clips</a>
                 <a class="btn" href="shows.html">Shows</a>
@@ -216,7 +218,7 @@
             <section class="tool-group" aria-labelledby="tools-shows-h">
                 <h3 class="tool-group-label" id="tools-shows-h">Shows I run</h3>
                 <a class="tool-card tool-card--feature" href="https://morrissecretshow.com/" target="_blank" rel="noopener">
-                    <span class="tool-shot"><img src="made/morrissecretshow.jpg" alt="Morris Secret Show poster: a house party with a comedy show in it" width="640" height="336" loading="lazy"></span>
+                    <span class="tool-shot"><img src="made/morrissecretshow.webp" alt="Morris Secret Show poster: a house party with a comedy show in it" width="640" height="336" loading="lazy"></span>
                     <span class="tool-body">
                         <span class="tool-tag">Live show</span>
                         <span class="tool-name">Morris Secret Show</span>
@@ -231,7 +233,7 @@
                 <ul class="tool-grid">
                     <li>
                         <a class="tool-card" href="https://niagaracomedy.com/" target="_blank" rel="noopener">
-                            <span class="tool-shot"><img src="made/niagaracomedy.jpg" alt="Niagara Comedy: every stand-up show in the region" width="640" height="336" loading="lazy"></span>
+                            <span class="tool-shot"><img src="made/niagaracomedy.webp" alt="Niagara Comedy: every stand-up show in the region" width="640" height="336" loading="lazy"></span>
                             <span class="tool-body">
                                 <span class="tool-tag">For comedy fans</span>
                                 <span class="tool-name">Niagara Comedy</span>
@@ -242,7 +244,7 @@
                     </li>
                     <li>
                         <a class="tool-card" href="https://roastbattletracker.com/" target="_blank" rel="noopener">
-                            <span class="tool-shot"><img src="made/roastbattletracker.jpg" alt="Roast Battle Tracker title card" width="640" height="336" loading="lazy"></span>
+                            <span class="tool-shot"><img src="made/roastbattletracker.webp" alt="Roast Battle Tracker title card" width="640" height="336" loading="lazy"></span>
                             <span class="tool-body">
                                 <span class="tool-tag">For roast battles</span>
                                 <span class="tool-name">Roast Battle Tracker</span>
@@ -253,7 +255,7 @@
                     </li>
                     <li>
                         <a class="tool-card" href="https://whosup.me/" target="_blank" rel="noopener">
-                            <span class="tool-shot"><img src="made/whosup.jpg" alt="Who’s Up: free open mic sign-up list" width="640" height="336" loading="lazy"></span>
+                            <span class="tool-shot"><img src="made/whosup.webp" alt="Who’s Up: free open mic sign-up list" width="640" height="336" loading="lazy"></span>
                             <span class="tool-body">
                                 <span class="tool-tag">For open mic hosts</span>
                                 <span class="tool-name">Who’s Up</span>
@@ -264,7 +266,7 @@
                     </li>
                     <li>
                         <a class="tool-card" href="https://lookintomysite.com/" target="_blank" rel="noopener">
-                            <span class="tool-shot"><img src="made/lookintomysite.jpg" alt="Look into my site: a giant eye on red" width="640" height="336" loading="lazy"></span>
+                            <span class="tool-shot"><img src="made/lookintomysite.webp" alt="Look into my site: a giant eye on red" width="640" height="336" loading="lazy"></span>
                             <span class="tool-body">
                                 <span class="tool-tag">For skeptics and believers</span>
                                 <span class="tool-name">Look into my site</span>
@@ -287,6 +289,7 @@
     <div class="window window-media" id="window-latest" data-icon="film" data-player="latest">
         <div class="title-bar"><span>MEDIA_PLAYER.EXE — LATEST</span></div>
         <div class="content">
+            <!-- publish:latest -->
             <h2 data-slot="title">Latest: I Cut My Jeans Into Capris on Stage (#154)</h2>
             <div class="video-frame" data-slot="frame">
                 <a href="https://www.youtube.com/watch?v=oiBIpJ5s0O4">Watch set #154 on YouTube</a>
@@ -295,6 +298,7 @@
                 <span class="status-field" data-slot="meta">Set #154 · Taps Apps &amp; Laughs</span>
                 <span class="status-field" data-slot="length">Length 8:59</span>
             </div>
+            <!-- /publish -->
             <p data-slot="notes" hidden></p>
             <p class="transport">
                 <a class="btn" href="clips.html">Open clip library</a>
@@ -364,7 +368,7 @@
                     <span class="nav-label">Produce</span>
                     <span class="nav-desc">Get a show</span>
                 </a>
-                <a class="nav-tile" href="#window-bookers">
+                <a class="nav-tile" href="book.html">
                     <span class="nav-icon" data-icon="mail">📩</span>
                     <span class="nav-label">Booking</span>
                     <span class="nav-desc">Book a show</span>
@@ -466,6 +470,7 @@
                 <li data-booking-fact="credits" hidden><b>Credits</b> <span></span></li>
             </ul>
             <p class="transport">
+                <a class="btn btn-primary" href="book.html">Book Ryan</a>
                 <a class="btn" href="about.html">Press kit &amp; bios</a>
                 <a class="btn" href="shows.html">Show calendar</a>
             </p>
@@ -508,9 +513,9 @@
         </div>
     </nav>
 
-    <script src="site-data.js" defer></script>
-    <script src="site.js" defer></script>
-    <script src="desktop.js" defer></script>
+    <script src="site-data.js?v=2ba55326" defer></script>
+    <script src="site.js?v=dcee5127" defer></script>
+    <script src="desktop.js?v=fde30693" defer></script>
 </body>
 
 </html>

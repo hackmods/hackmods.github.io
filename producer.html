@@ -8,7 +8,7 @@
     <link rel="canonical" href="https://ryanmorris.ca/producer.html">
     <link rel="icon" href="./favicon.png" sizes="16x16">
     <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-    <meta name="description" content="Want a comedy show at your bar, brewery, hall or event? Ryan Morris produces stand-up shows in Niagara: books the comics, finds the host, promotes it and runs the night. See the shows he’s put on.">
+    <meta name="description" content="Put on a comedy night at your bar, brewery, hall or event in Niagara. Ryan Morris books the comics, finds the host, promotes it and runs the show.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Ryan Morris">
 
@@ -30,30 +30,56 @@
     <meta name="twitter:image" content="https://ryanmorris.ca/made/producer-og.jpg">
 
     <script>document.documentElement.className += ' js';</script>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=12bbf3ca">
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Service",
-      "name": "Comedy show production",
-      "serviceType": "Comedy show producer",
-      "url": "https://ryanmorris.ca/producer.html",
-      "description": "Produces stand-up comedy shows in the Niagara region: books the comics and the host, promotes the show and runs the night.",
-      "areaServed": [
-        { "@type": "City", "name": "Niagara Falls" },
-        { "@type": "City", "name": "St. Catharines" },
-        { "@type": "City", "name": "Hamilton" },
-        { "@type": "City", "name": "Buffalo" }
-      ],
-      "provider": {
-        "@type": "Person",
-        "@id": "https://ryanmorris.ca/#person",
-        "name": "Ryan Morris",
-        "url": "https://ryanmorris.ca/",
-        "jobTitle": ["Stand-up Comedian", "Comedy Producer"],
-        "award": "Best Physical Act, Niagara Comedy Awards 2026"
-      }
+      "@graph": [
+        {
+          "@type": "Service",
+          "name": "Comedy show production",
+          "serviceType": "Comedy show producer",
+          "url": "https://ryanmorris.ca/producer.html",
+          "description": "Produces stand-up comedy shows in the Niagara region: books the comics and the host, promotes the show and runs the night.",
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Niagara Falls"
+            },
+            {
+              "@type": "City",
+              "name": "St. Catharines"
+            },
+            {
+              "@type": "City",
+              "name": "Hamilton"
+            },
+            {
+              "@type": "City",
+              "name": "Buffalo"
+            }
+          ],
+          "provider": {
+            "@type": "Person",
+            "@id": "https://ryanmorris.ca/#person",
+            "name": "Ryan Morris",
+            "url": "https://ryanmorris.ca/",
+            "jobTitle": [
+              "Stand-up Comedian",
+              "Comedy Producer"
+            ],
+            "award": "Best Physical Act, Niagara Comedy Awards 2026"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Ryan Morris", "item": "https://ryanmorris.ca/" },
+            { "@type": "ListItem", "position": 2, "name": "Produce a show", "item": "https://ryanmorris.ca/producer.html" }
+          ]
+        }
+      ]
     }
     </script>
 </head>
@@ -99,11 +125,13 @@
             <h2>Morris Secret Show</h2>
             <p>A house party with a comedy show in it. I clear out my living room in Niagara Falls, set up a mic and a pile of folding chairs, and hand the night to a host. Comics drive in from Buffalo, Brantford, Hamilton and Toronto. <a href="https://morrissecretshow.com/" target="_blank" rel="noopener">morrissecretshow.com</a></p>
             <ul class="prod-grid" id="produced-list">
-                <li>#8 An Evening of Secret Laughs: Nov 28, 2026, 13 comics, hosted by Hannah Banana</li>
-                <li>#7 The Purr-suit of Laughter: Oct 30, 2026, 16 comics, hosted by BJ Donnelly</li>
-                <li>#6 An Evening of Secret Laughs: Sep 11, 2026, hosted by Dickie Lakeshore</li>
-                <li>#5 Johnny Renton’s Birthday Bash: May 23, 2026, hosted by Ryan Morris</li>
-                <li>#4 Round Four: Apr 25, 2026, 19 comics, hosted by Ryan Morris</li>
+                <!-- publish:produced -->
+                <li><strong>#8 An Evening of Secret Laughs</strong> Nov 28, 2026, 13 comics, hosted by Hannah Banana. Thirteen comics and four hours of show. Christmas came early.</li>
+                <li><strong>#7 The Purr-suit of Laughter</strong> Oct 30, 2026, 16 comics, hosted by BJ Donnelly. Sixteen comics, 66 crowd photos on the TV and 424 reactions from the room.</li>
+                <li><strong>#6 An Evening of Secret Laughs</strong> Sep 11, 2026, hosted by Dickie Lakeshore. Comics in from the States, Hamilton, Brantford and Toronto. Sam Massengale closed and took the roof with him.</li>
+                <li><strong>#5 Johnny Renton’s Birthday Bash</strong> May 23, 2026, hosted by Ryan Morris. Packed room, cake, Sean Creighton headlining, and a jam session that ran late.</li>
+                <li><strong>#4 Round Four</strong> Apr 25, 2026, 19 comics, hosted by Ryan Morris. Nineteen comics on the bill, one first-ever set, and six pounds of meatballs gone.</li>
+                <!-- /publish -->
             </ul>
             <div class="status-bar"><span class="status-field" id="produced-status">Show log</span><span class="status-field">Niagara Falls, ON</span></div>
         </div>
@@ -125,6 +153,15 @@
                 <li>A room, a night, and roughly how many chairs.</li>
                 <li>Whether it has to be clean.</li>
             </ul>
+            <h2>Questions venues ask</h2>
+            <h3>What kinds of show can I ask for?</h3>
+            <p>A stand-up showcase, an open mic, a roast battle, a clean or family-friendly night, or a private or company event.</p>
+            <h3>How many comics will there be?</h3>
+            <p>Secret Show bills have run from 13 to <span data-bind="most-comics">19</span> comics. Yours can be whatever fits the room.</p>
+            <h3>Where do you put shows on?</h3>
+            <p>Niagara Falls, St. Catharines, Hamilton and the Buffalo corridor.</p>
+            <h3>What if I only want one comedian?</h3>
+            <p><a href="book.html">Book me for a set</a>, 5 to 15 minutes, clean or not.</p>
             <p>Comic looking for a spot? <a href="https://www.instagram.com/ryanmorriscomedy/" target="_blank" rel="noopener">DM @ryanmorriscomedy</a>.</p>
         </div>
     </div>
@@ -154,7 +191,7 @@
                 <textarea id="message" name="message" rows="4" placeholder="Night you have in mind, how many people fit, one-off or regular…"></textarea>
                 <button type="submit">SEND TRANSMISSION</button>
             </form>
-            <p class="muted">Just want me for a set? <a href="shows.html#window-booking">Book Ryan the comic</a>.</p>
+            <p class="muted">Just want me for a set? <a href="book.html">Book Ryan the comic</a>.</p>
         </div>
     </div>
     </main>
@@ -162,10 +199,10 @@
     <nav class="taskbar" aria-label="Site navigation">
         <button type="button" class="start-btn" id="start-btn"><span class="start-ico" aria-hidden="true">🏁</span><span class="start-label">Start</span></button>
         <div class="taskbar-apps">
-            <a href="index.html#window-bio" class="active-app"><span class="app-ico" data-icon="mic" aria-hidden="true">📄</span><span class="app-label">Ryan Morris</span></a>
-            <a href="index.html#window-nav" class="active-app"><span class="app-ico" data-icon="folder" aria-hidden="true">🗂️</span><span class="app-label">Programs</span></a>
+            <a href="./#window-bio" class="active-app"><span class="app-ico" data-icon="mic" aria-hidden="true">📄</span><span class="app-label">Ryan Morris</span></a>
+            <a href="./#window-nav" class="active-app"><span class="app-ico" data-icon="folder" aria-hidden="true">🗂️</span><span class="app-label">Programs</span></a>
             <a href="clips.html" class="active-app"><span class="app-ico" data-icon="film" aria-hidden="true">🎬</span><span class="app-label">Clips</span></a>
-            <a href="index.html#window-shorts" class="active-app"><span class="app-ico" data-icon="phone" aria-hidden="true">📱</span><span class="app-label">Shorts</span></a>
+            <a href="./#window-shorts" class="active-app"><span class="app-ico" data-icon="phone" aria-hidden="true">📱</span><span class="app-label">Shorts</span></a>
             <a href="shows.html" class="active-app"><span class="app-ico" data-icon="calendar" aria-hidden="true">📅</span><span class="app-label">Shows</span></a>
             <a href="about.html" class="active-app"><span class="app-ico" data-icon="doc" aria-hidden="true">📰</span><span class="app-label">About</span></a>
             <a href="producer.html" class="active-app is-current"><span class="app-ico" data-icon="clipboard" aria-hidden="true">📋</span><span class="app-label">Produce</span></a>
@@ -174,9 +211,9 @@
         <div class="system-tray"><span id="clock">12:00 PM</span></div>
     </nav>
 
-    <script src="site-data.js" defer></script>
-    <script src="site.js" defer></script>
-    <script src="desktop.js" defer></script>
+    <script src="site-data.js?v=2ba55326" defer></script>
+    <script src="site.js?v=dcee5127" defer></script>
+    <script src="desktop.js?v=fde30693" defer></script>
 </body>
 
 </html>

@@ -80,24 +80,6 @@ body {
     background-color: var(--desktop);
 }
 
-/* Hold the desktop back while the boot screen plays (class set inline in <head>).
-   The animation is a failsafe: if site.js never runs, the page still appears. */
-
-html.booting body {
-    background: #000;
-}
-
-html.booting body > :not(.boot-screen) {
-    visibility: hidden;
-    animation: bootFailsafe 0s linear 4s forwards;
-}
-
-@keyframes bootFailsafe {
-    to {
-        visibility: visible;
-    }
-}
-
 /* CRT overlay */
 
 body.crt::after {
@@ -312,6 +294,7 @@ body.crt::after {
     .desktop-canvas--home,
     .desktop-canvas--shows,
     .desktop-canvas--producer,
+    .desktop-canvas--book,
     .desktop-canvas--about {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -324,6 +307,7 @@ body.crt::after {
     .desktop-canvas--home #window-tools,
     .desktop-canvas--shows #window-calendar,
     .desktop-canvas--producer #window-producer,
+    .desktop-canvas--book #window-book,
     .desktop-canvas--producer #window-log,
     .desktop-canvas--about #window-about,
     .desktop-canvas--about #window-facts {
@@ -679,7 +663,8 @@ textarea {
     max-width: 100%;
 }
 
-/* Velvet at both edges. It opens once per visit, straight after the boot screen. */
+/* Velvet at both edges. It opens once per visit, straight after the boot screen. Each side is
+   half the stage wide and slides out of view: animating the width would re-lay the page out. */
 .stage::before,
 .stage::after {
     content: "";
@@ -687,19 +672,22 @@ textarea {
     top: 0;
     bottom: 12px;
     z-index: 2;
-    width: var(--drape);
-    background: repeating-linear-gradient(90deg, #6e0710 0, #b30f1f 4px, #d8283a 7px, #8f0a17 11px, #6e0710 13px);
+    width: 50.5%;
+    background: repeating-linear-gradient(var(--pleats, 90deg), #6e0710 0, #b30f1f 4px, #d8283a 7px, #8f0a17 11px, #6e0710 13px);
     border-bottom: 4px solid var(--gold);
     box-shadow: 0 0 12px 2px rgba(0, 0, 0, 0.6);
     pointer-events: none;
 }
 
 .stage::before {
+    --pleats: 270deg;
     left: 0;
+    transform: translateX(calc(var(--drape) - 100%));
 }
 
 .stage::after {
     right: 0;
+    transform: translateX(calc(100% - var(--drape)));
 }
 
 .stage.is-opening::before,
@@ -708,7 +696,7 @@ textarea {
 }
 
 @keyframes curtain {
-    from { width: 50.5%; }
+    from { transform: none; }
 }
 
 /* The light has a source: a lamp above the top edge */
@@ -1420,9 +1408,17 @@ button[type="submit"]:active {
     padding: 0;
     border: 0;
     box-shadow: none;
-    background: #000 center / cover no-repeat;
+    background: #000;
     cursor: pointer;
     display: block;
+}
+
+.video-poster img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .video-poster:active {
@@ -2290,7 +2286,11 @@ button[type="submit"]:active {
 
 /* BOOT + SHUTDOWN SCREENS */
 
+/* In index.html, and turned on by a class set inline in <head>, so it shows before any script arrives.
+   The animation is a failsafe: if site.js is slow or missing, the page appears anyway. */
 .boot-screen {
+    display: none;
+    animation: bootFailsafe 0s linear 3s forwards;
     position: fixed;
     inset: 0;
     z-index: 19000;
@@ -2305,10 +2305,37 @@ button[type="submit"]:active {
     overflow: hidden;
 }
 
+html.booting .boot-screen {
+    display: block;
+}
+
+.boot-screen.is-live {
+    animation: none;
+}
+
+@keyframes bootFailsafe {
+    to {
+        transform: translateY(-101%);
+    }
+}
+
 .boot-screen pre {
     margin: 0;
     font: inherit;
     white-space: pre-wrap;
+}
+
+.boot-screen pre span {
+    display: block;
+    min-height: 1.5em;
+    opacity: 0;
+    animation: bootLine 0s linear calc(var(--i) * 90ms) forwards;
+}
+
+@keyframes bootLine {
+    to {
+        opacity: 1;
+    }
 }
 
 .boot-screen .boot-skip {
