@@ -7,7 +7,7 @@
  *                       drop off the calendar on their own.
  *   Weekly show off?    Add that date to its `skip` list.
  *   Produced a show?    Add it to the TOP of `produced`. The show count, the
- *                       producer page and the show log follow.
+ *                       biggest bill and the show log follow.
  *   New short?          Add it to `shorts` (best ones first — the first plays on the home page).
  *   New podcast ep?     Add it to the top of `podcast.episodes`.
  *

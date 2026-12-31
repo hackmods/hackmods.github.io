@@ -34,11 +34,8 @@
   };
 
   function pageBase() {
-    var path = window.location.pathname || '';
-    if (/(clips|shows|about|producer)\.html/.test(path)) {
-      return 'index.html';
-    }
-    return '';
+    // Not by file name: GitHub Pages also serves /producer, /clips and so on.
+    return document.querySelector('.desktop-canvas--home') ? '' : 'index.html';
   }
 
   function homeHref(hash) {

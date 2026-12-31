@@ -66,6 +66,10 @@
     return show.number > max ? show.number : max;
   }, 0);
 
+  var mostComics = (SITE.produced || []).reduce(function (max, show) {
+    return show.comics > max ? show.comics : max;
+  }, 0);
+
   function clipLabel(clip) {
     return isNumberedSet(clip) ? 'Set #' + clip.set : String(clip.set);
   }
@@ -551,6 +555,7 @@
       if (key === 'sets') el.textContent = String(setCount);
       else if (key === 'sets-padded') el.textContent = padCount(setCount);
       else if (key === 'produced') el.textContent = String(producedCount);
+      else if (key === 'most-comics') el.textContent = String(mostComics);
       else if (key === 'tagline') el.textContent = SITE.tagline;
       else if (key === 'clips') el.textContent = String(SITE.clips.length);
       else if (key === 'vr-sets') {
