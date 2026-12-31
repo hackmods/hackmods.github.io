@@ -1,4 +1,6 @@
-/* COMEDY.EXE — Windows 95 theme */
+/* COMEDY.EXE — Windows 95 is the computer; what's on the screen is a comedy club.
+   Chrome stays grey and bevelled. Red, yellow and gold belong to the show:
+   the marquee, the stage, the photo frame and the two booking buttons. */
 
 :root {
     --face: #c0c0c0;
@@ -10,6 +12,10 @@
     --navy-2: #1084d0;
     --desktop: #008080;
     --lcd: #39ff14;
+    --show-red: #d40000;
+    --show-yellow: #ffff33;
+    --gold: #ffd700;
+    --brick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' shape-rendering='crispEdges'%3E%3Cpath fill='%23260c07' d='M0 0h96v48H0z'/%3E%3Cpath fill='%238a3423' d='M0 0h45v10H0zM24 12h45v10H24zM0 24h45v10H0zM72 36h24v10H72zM0 36h21v10H0z'/%3E%3Cpath fill='%237a2c1d' d='M48 0h45v10H48zM72 12h24v10H72zM0 12h21v10H0zM24 36h45v10H24z'/%3E%3Cpath fill='%238f3a2a' d='M48 24h45v10H48z'/%3E%3Cpath fill='%23a34a36' d='M0 0h45v1H0zM48 0h45v1H48zM24 12h45v1H24zM72 12h24v1H72zM0 12h21v1H0zM0 24h45v1H0zM48 24h45v1H48zM24 36h45v1H24zM72 36h24v1H72zM0 36h21v1H0z'/%3E%3C/svg%3E");
 
     --bevel-out: inset -1px -1px var(--dark), inset 1px 1px var(--lite), inset -2px -2px var(--shade), inset 2px 2px var(--hi);
     --bevel-btn: inset -1px -1px var(--dark), inset 1px 1px var(--hi), inset -2px -2px var(--shade), inset 2px 2px var(--lite);
@@ -20,6 +26,7 @@
 
     --font-ui: "Pixelated MS Sans Serif", "MS Sans Serif", "Microsoft Sans Serif", Tahoma, Geneva, Verdana, sans-serif;
     --font-mono: "Fixedsys", "Lucida Console", "Courier New", monospace;
+    --font-sign: "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Neue", sans-serif;
 }
 
 html {
@@ -178,17 +185,19 @@ body.crt::after {
 /* TOP MARQUEE */
 
 .marquee-container {
-    background: #000;
-    color: var(--lcd);
-    padding: 6px 0;
-    border-bottom: 2px solid var(--shade);
+    background: var(--show-red);
+    color: var(--show-yellow);
+    padding: 7px 0;
+    border-bottom: 2px solid #000;
     width: 100%;
     overflow: hidden;
     white-space: nowrap;
-    font-family: var(--font-mono);
-    font-size: 13px;
+    font-family: var(--font-sign);
+    font-size: 16px;
+    line-height: 1.3;
     font-weight: bold;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.03em;
+    text-shadow: 2px 2px 0 #000;
     box-sizing: border-box;
 }
 
@@ -207,8 +216,8 @@ body.crt::after {
 }
 
 .marquee-text .marquee-sep {
-    color: #ffff00;
-    padding: 0 0.9em;
+    color: #fff;
+    padding: 0 0.7em;
 }
 
 @keyframes scrollMarquee {
@@ -234,7 +243,7 @@ body.crt::after {
 
 .window {
     background: var(--face);
-    box-shadow: var(--bevel-out);
+    box-shadow: var(--bevel-out), 4px 4px 0 #000;
     padding: 3px;
     width: min(92vw, 700px);
     max-width: 100%;
@@ -302,6 +311,7 @@ body.crt::after {
 
     .desktop-canvas--home,
     .desktop-canvas--shows,
+    .desktop-canvas--producer,
     .desktop-canvas--about {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -313,6 +323,8 @@ body.crt::after {
     .desktop-canvas--home #window-shorts,
     .desktop-canvas--home #window-tools,
     .desktop-canvas--shows #window-calendar,
+    .desktop-canvas--producer #window-producer,
+    .desktop-canvas--producer #window-log,
     .desktop-canvas--about #window-about,
     .desktop-canvas--about #window-facts {
         grid-column: 1 / -1;
@@ -388,8 +400,8 @@ body.desktop-freefloat .desktop-canvas--home .window {
 }
 
 .title-bar {
-    background: linear-gradient(90deg, #808080, #b5b5b5);
-    color: #dfdfdf;
+    background: linear-gradient(90deg, #26267a, #35669a);
+    color: #e6e6ff;
     padding: 2px 2px 2px 4px;
     min-height: 18px;
     font-size: 12px;
@@ -403,7 +415,7 @@ body.desktop-freefloat .desktop-canvas--home .window {
     flex-shrink: 0;
 }
 
-/* Only the focused window gets the blue bar */
+/* Every bar is blue; the focused window gets the bright one */
 .is-active > .title-bar,
 html:not(.js) .title-bar {
     background: linear-gradient(90deg, var(--navy), var(--navy-2));
@@ -472,7 +484,9 @@ body:not(.desktop-freefloat) .desktop-canvas--home .win-grip,
 }
 
 .content h1 {
-    font-size: 1.6rem;
+    font-family: var(--font-sign);
+    font-size: 1.75rem;
+    line-height: 1.15;
     margin: 0.4rem 0 0.8rem;
 }
 
@@ -553,7 +567,7 @@ body:not(.desktop-freefloat) .desktop-canvas--home .win-grip,
     font-weight: bold;
 }
 
-.content a:not(.btn):not(.nav-tile):not(.press-thumb):not(.tool-card):not(.active-app):not(.start-btn):not(.start-item):not(.next-show) {
+.content a:not(.btn):not(.nav-tile):not(.press-thumb):not(.tool-card):not(.active-app):not(.start-btn):not(.start-item):not(.next-show):not(.plaque) {
     color: #0000c0;
 }
 
@@ -607,18 +621,292 @@ textarea {
 
 /* HERO */
 
+/* The stage: brick wall, one spotlight, a framed headshot. The layout follows the
+   window's width, not the screen's, because the window can be dragged and resized. */
 .hero {
-    text-align: center;
+    container: hero / inline-size;
+    padding: 0 0 16px;
 }
 
-.headshot-box {
-    width: 160px;
-    height: 160px;
+@property --sx {
+    syntax: "<length-percentage>";
+    inherits: true;
+    initial-value: 50%;
+}
+
+@property --sy {
+    syntax: "<length-percentage>";
+    inherits: true;
+    initial-value: 30%;
+}
+
+.stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 22px 16px 24px;
+    text-align: center;
+    color: #fff;
+    text-shadow: 1px 1px 0 #000;
+    background-color: #260c07;
+    background-image:
+        radial-gradient(circle at var(--sx) var(--sy), rgba(255, 232, 160, 0.2) 0, rgba(255, 232, 160, 0.16) 130px, transparent 240px),
+        radial-gradient(circle at var(--sx) var(--sy), transparent 110px, rgba(10, 2, 0, 0.55) 260px, rgba(10, 2, 0, 0.8) 560px),
+        var(--brick);
+    border-bottom: 8px solid #6b4420;
+    box-shadow: inset 0 2px 0 #000, 0 2px 0 #000;
+    transition: --sx 0.18s ease-out, --sy 0.18s ease-out;
+}
+
+.stage-copy {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.stage h1 {
+    display: inline-block;
+    margin: 0 0 16px;
+    font-size: 2.2rem;
+    font-size: clamp(2.1rem, 10cqi, 4.6rem);
+    line-height: 1;
+    letter-spacing: 0.01em;
+    color: var(--show-yellow);
+    text-shadow: 3px 3px 0 #000, 5px 5px 0 var(--show-red);
+    transform: rotate(-2deg);
+}
+
+/* A sentence rather than a name: smaller, and closer to level */
+.stage--text h1 {
+    font-size: 1.8rem;
+    font-size: clamp(1.7rem, 4.6cqi, 3rem);
+    line-height: 1.15;
+    margin-bottom: 16px;
+    text-shadow: 2px 2px 0 #000, 4px 4px 0 var(--show-red);
+    transform: rotate(-1deg);
+}
+
+.stage .lead {
+    max-width: 68ch;
+    margin: 0 auto;
+    font-size: 15px;
+}
+
+.frame {
+    flex-shrink: 0;
+    transform-origin: 50% 0;
+}
+
+.frame.is-swinging {
+    animation: frameSwing 0.9s ease-out;
+}
+
+@keyframes frameSwing {
+    0% { transform: rotate(0); }
+    15% { transform: rotate(5deg); }
+    40% { transform: rotate(-3.5deg); }
+    65% { transform: rotate(2deg); }
+    85% { transform: rotate(-0.8deg); }
+    100% { transform: rotate(0); }
+}
+
+.headshot-box,
+.headshot-box:active {
+    display: block;
+    width: 144px;
+    height: 180px;
+    box-sizing: content-box;
+    padding: 0;
     background: #000;
-    border: 1px solid;
-    border-color: var(--dark) var(--lite) var(--lite) var(--dark);
-    box-shadow: -1px -1px 0 var(--shade), 1px 1px 0 var(--hi);
-    margin: 0 auto 12px auto;
+    border: 7px ridge var(--gold);
+    box-shadow: 4px 4px 0 #000;
+    margin: 0 auto;
+}
+
+button.headshot-box:focus-visible {
+    outline: 3px dashed var(--show-yellow);
+    outline-offset: 4px;
+}
+
+/* Brass plate under the photo */
+.plaque {
+    display: block;
+    width: max-content;
+    max-width: 174px;
+    box-sizing: border-box;
+    margin: 10px auto 0;
+    padding: 4px 10px;
+    background: linear-gradient(#f7df86, #c9a22b);
+    border: 1px solid #000;
+    box-shadow: inset 1px 1px 0 #fff6cc, inset -1px -1px 0 #8a6a10, 2px 2px 0 #000;
+    color: #2a1c00;
+    font-size: 11px;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    text-shadow: none;
+}
+
+.plaque b {
+    display: block;
+    font-size: 12px;
+}
+
+.plaque:hover b {
+    text-decoration: underline;
+}
+
+/* Lights up on a rimshot, so the joke still lands with the sound off */
+.applause {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 4px 10px;
+    background: #1c0404;
+    border: 2px solid #5a1414;
+    color: #b85050;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-shadow: none;
+}
+
+.applause.is-lit {
+    background: #ff1a1a;
+    border-color: #ffd0d0;
+    color: #fff;
+    text-shadow: 1px 1px 0 #7a0000;
+    box-shadow: 0 0 22px rgba(255, 40, 40, 0.85);
+    animation: signFlicker 0.35s steps(1);
+}
+
+@keyframes signFlicker {
+    0%, 40% { opacity: 1; }
+    20%, 60% { opacity: 0.35; }
+}
+
+.crowd-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.crowd-controls .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    text-shadow: none;
+}
+
+html:not(.js) .crowd-controls,
+html:not(.js) .linkish {
+    display: none;
+}
+
+.hero .btn-row {
+    margin: 16px 16px 0;
+}
+
+.hero-body {
+    padding: 16px 16px 0;
+}
+
+@container hero (min-width: 600px) {
+    .stage {
+        --sx: 150px;
+        --sy: 40%;
+        flex-direction: row;
+        gap: 34px;
+        padding: 28px 36px 26px;
+        text-align: left;
+    }
+
+    .stage--text {
+        --sx: 40%;
+    }
+
+    .stage--text .stage-copy {
+        padding-right: 120px;
+    }
+
+    .stage .lead {
+        margin-left: 0;
+    }
+
+    .stage-copy {
+        flex: 1;
+    }
+
+    .stage .headshot-box {
+        width: 186px;
+        height: 238px;
+    }
+
+    .stage .plaque {
+        max-width: 200px;
+    }
+
+    .stage .applause {
+        position: absolute;
+        top: 20px;
+        right: 24px;
+        margin: 0;
+    }
+
+    .stage .crowd-controls {
+        justify-content: flex-start;
+    }
+
+    .stage .next-show {
+        margin-left: 0;
+    }
+
+    .hero-body {
+        display: grid;
+        grid-template-columns: minmax(0, 88ch) minmax(170px, 230px);
+        justify-content: space-between;
+        gap: 28px;
+        padding: 18px 36px 0;
+    }
+
+    .hero-body--wide {
+        display: block;
+    }
+
+    .hero .btn-row {
+        justify-content: flex-start;
+        margin: 18px 36px 0;
+    }
+}
+
+/* About page: the same framed photo, hung beside the text */
+@media (min-width: 640px) {
+    .frame--left {
+        float: left;
+        margin: 4px 24px 12px 0;
+    }
+}
+
+.frame--left {
+    margin-bottom: 14px;
+}
+
+.linkish,
+.linkish:active {
+    display: inline;
+    min-height: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    color: #0000c0;
+    font: inherit;
+    text-decoration: underline;
+}
+
+.linkish:focus-visible {
+    outline-offset: 1px;
 }
 
 .headshot-box img {
@@ -628,16 +916,10 @@ textarea {
     display: block;
 }
 
-.hero h1 {
-    font-size: 2rem;
-    letter-spacing: 0.04em;
-    margin: 0 0 0.2rem;
-}
-
-.hero-tagline {
+.stage .hero-tagline {
     font-family: var(--font-mono);
-    font-size: 0.95rem;
-    margin: 0 0 0.9rem;
+    font-size: 1.05rem;
+    margin: 0 0 1rem;
 }
 
 .hero-tagline::after {
@@ -773,11 +1055,32 @@ button:disabled {
     cursor: default;
 }
 
-/* The dialog's default button: heavy black frame */
+/* Booking buttons wear the marquee's colours. Dialogs keep the plain default button. */
 .btn-primary,
 button[type="submit"] {
     font-weight: bold;
     box-shadow: var(--bevel-btn), 0 0 0 1px #000;
+}
+
+.btn-primary:not(.msgbox .btn),
+button[type="submit"]:not(:disabled) {
+    --hi: #ffb0a0;
+    --lite: #ff6a5a;
+    --shade: #7a0000;
+    background: #c80000;
+    color: var(--show-yellow);
+    text-shadow: 1px 1px 0 #000;
+    box-shadow: inset -1px -1px var(--dark), inset 1px 1px var(--hi), inset -2px -2px var(--shade), inset 2px 2px var(--lite), 0 0 0 1px #000;
+}
+
+.btn-primary:not(.msgbox .btn):hover,
+button[type="submit"]:not(:disabled):hover {
+    background: #e00000;
+}
+
+.btn-primary:not(.msgbox .btn):focus-visible,
+button[type="submit"]:not(:disabled):focus-visible {
+    outline-color: #fff;
 }
 
 .btn-primary:active,
@@ -1413,6 +1716,110 @@ button[type="submit"]:active {
     }
 }
 
+/* PRODUCER.EXE — track record and show log */
+
+.content ul.stat-row {
+    list-style: none;
+    margin: 0 0 14px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.content ul.stat-row > li {
+    margin: 0;
+    padding: 10px 6px;
+    box-shadow: var(--bevel-status);
+    font-size: 13px;
+    text-align: center;
+}
+
+.stat-row b {
+    display: block;
+    width: max-content;
+    margin: 0 auto 6px;
+    padding: 4px 12px;
+    background: #000;
+    box-shadow: var(--bevel-in);
+    color: var(--lcd);
+    font-family: var(--font-mono);
+    font-size: 1.8rem;
+    line-height: 1.1;
+}
+
+.content ul.prod-grid {
+    list-style: none;
+    margin: 0 0 8px;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+}
+
+.content ul.prod-grid > li {
+    margin: 0;
+}
+
+.prod-card {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+}
+
+.prod-poster {
+    display: block;
+    background: #000;
+    box-shadow: var(--bevel-in);
+    padding: 2px;
+}
+
+.prod-poster img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: top;
+}
+
+.prod-body strong {
+    display: block;
+    margin-bottom: 2px;
+}
+
+.prod-body p {
+    margin: 0 0 4px;
+    font-size: 13px;
+}
+
+.prod-facts {
+    color: #333;
+}
+
+@media (min-width: 980px) {
+    .content ul.prod-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .prod-card {
+        grid-template-columns: minmax(0, 1fr);
+        align-content: start;
+        gap: 8px;
+    }
+}
+
+#window-booking select {
+    display: block;
+    width: 100%;
+    margin: 1px 1px 10px;
+}
+
+.show-body .show-off {
+    color: #a00000;
+}
+
 .bio-block {
     padding: 8px 10px 10px;
     margin: 1px 1px 11px;
@@ -1561,7 +1968,7 @@ button[type="submit"]:active {
 .msgbox {
     width: min(380px, 100%);
     background: var(--face);
-    box-shadow: var(--bevel-out), 2px 2px 0 rgba(0, 0, 0, 0.5);
+    box-shadow: var(--bevel-out), 4px 4px 0 #000;
     padding: 3px;
     box-sizing: border-box;
 }
@@ -1811,8 +2218,14 @@ button[type="submit"]:active {
     .boot-jazz path,
     .hero-tagline::after,
     .next-show::before,
+    .frame.is-swinging,
+    .applause.is-lit,
     .blink {
         animation: none;
+    }
+
+    .stage {
+        transition: none;
     }
 
     .resource-fill {
@@ -1961,7 +2374,7 @@ button[type="submit"]:active {
     width: min(380px, calc(100vw - 16px));
     background: var(--face);
     border: 0;
-    box-shadow: var(--bevel-out);
+    box-shadow: var(--bevel-out), 4px 4px 0 #000;
     padding: 3px;
     z-index: 10050;
     overflow: hidden;
@@ -3178,20 +3591,19 @@ form[data-booking] button[type="submit"] {
 }
 
 /* Hero: set counter line */
-.hero-count {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 0 0 0.9rem;
+.content .hero-count {
+    align-self: start;
+    margin: 0 0 0.6rem;
+    padding: 10px;
+    box-shadow: var(--bevel-status);
     font-size: 13px;
+    text-align: center;
 }
 
 .hero-count .visitor-counter {
-    font-size: 1rem;
-    padding: 2px 8px;
-    margin: 0;
+    display: block;
+    margin: 0 0 8px;
+    font-size: 1.7rem;
 }
 
 /* Property-sheet style fact list */

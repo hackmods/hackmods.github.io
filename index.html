@@ -60,6 +60,7 @@
           "url": "https://ryanmorris.ca/",
           "image": "https://ryanmorris.ca/RyanMorrisSquare.jpg",
           "jobTitle": ["Stand-up Comedian", "Comedy Producer"],
+          "award": "Best Physical Act, Niagara Comedy Awards 2026",
           "description": "Niagara Falls stand-up comedian performing across Southern Ontario who also produces and manages comedy shows in Niagara. Tracks every set, records everything, and builds tools for comedy shows.",
           "address": {
             "@type": "PostalAddress",
@@ -133,7 +134,7 @@
 
     <div class="marquee-container" aria-hidden="true">
         <div class="marquee-text" data-marquee-site>
-          ⚡ RYAN MORRIS COMEDY ⚡ SET COUNT: 139 ⚡ NIAGARA FALLS ⚡ EVERY MONDAY @ THE BOMB COMEDY SHOW ⚡ CROWD WORK DISASTERS ⚡ DAD LIFE RANTS ⚡ THE GREEN ROOM PODCAST ⚡ SUPPORT LOCAL COMEDY ⚡
+          ⚡ RYAN MORRIS COMEDY ⚡ SET COUNT: 154 ⚡ BEST PHYSICAL ACT 2026 ⚡ NIAGARA FALLS ⚡ MONDAYS @ THE LAUGH LAB ⚡ CROWD WORK DISASTERS ⚡ DAD LIFE RANTS ⚡ THE GREEN ROOM PODCAST ⚡ SUPPORT LOCAL COMEDY ⚡
         </div>
     </div>
 
@@ -141,25 +142,67 @@
     <div class="window window-hero" id="window-bio" data-icon="mic">
         <div class="title-bar"><span>RYAN_MORRIS.EXE</span></div>
         <div class="content hero">
-            <div class="headshot-box">
-                <img src="RyanMorrisSquare.jpg" alt="Headshot of stand-up comedian Ryan Morris" width="160" height="160">
+            <div class="stage" data-stage>
+                <div class="frame">
+                    <button type="button" class="headshot-box" data-rimshot aria-label="Ryan Morris on stage. Press for a rimshot.">
+                        <img src="RyanMorrisSquare.jpg" alt="Headshot of stand-up comedian Ryan Morris" width="186" height="238">
+                    </button>
+                    <a class="plaque" href="clips.html?v=ZqImdPzczTc"><b>Best Physical Act</b> Niagara Comedy Awards 2026</a>
+                </div>
+                <div class="stage-copy">
+                    <span class="applause" aria-hidden="true">Applause</span>
+                    <h1>RYAN MORRIS</h1>
+                    <p class="hero-tagline" data-bind="tagline">I don’t repeat jokes, I repeat mistakes.</p>
+                    <a class="next-show" id="next-show" href="shows.html" hidden></a>
+                    <div class="crowd-controls" role="group" aria-label="Crowd controls">
+                        <button type="button" class="btn" data-rimshot><span data-icon="drum" aria-hidden="true">🥁</span>Rimshot</button>
+                        <button type="button" class="btn" data-heckle><span data-icon="heckle" aria-hidden="true">💬</span>Heckle Ryan</button>
+                    </div>
+                </div>
             </div>
-            <h1>RYAN MORRIS</h1>
-            <p class="hero-tagline" data-bind="tagline">I don’t repeat jokes, I repeat mistakes.</p>
-            <a class="next-show" id="next-show" href="shows.html" hidden></a>
-            <p class="lead">Niagara Falls stand-up comedian bringing unhinged crowd work, experimental anti-comedy, and the absolute worst dad-life advice on the internet. No polished, network-safe special here — this is a running archive of raw Canadian indie comedy, filmed live and numbered one set at a time.</p>
-            <p class="hero-producer">Ryan also <strong>produces and manages comedy shows in Niagara</strong>, including the <a href="https://morrissecretshow.com/" target="_blank" rel="noopener">Morris Secret Show</a>, and builds the tools that run them. <a href="#window-tools">See what he’s made</a> or <a href="#window-booking">ask about a show at your venue</a>.</p>
-            <p class="hero-count">
-                <span class="visitor-counter" data-bind="sets-padded" data-count-up>000139</span>
-                <span>sets filmed, numbered and reviewed — the way a programmer ships code.</span>
-            </p>
             <div class="btn-row">
-                <a class="btn" href="https://www.youtube.com/@RyanMorrisComedy?sub_confirmation=1">Subscribe on YouTube</a>
-                <a class="btn" href="https://www.instagram.com/ryanmorriscomedy/">Instagram</a>
+                <a class="btn btn-primary" href="#window-bookers">Book Ryan</a>
+                <a class="btn btn-primary" href="producer.html">Produce a show</a>
                 <a class="btn" href="clips.html">Clips</a>
                 <a class="btn" href="shows.html">Shows</a>
-                <a class="btn btn-primary" href="#window-bookers">Book Ryan</a>
+                <a class="btn" href="https://www.youtube.com/@RyanMorrisComedy?sub_confirmation=1">Subscribe on YouTube</a>
+                <a class="btn" href="https://www.instagram.com/ryanmorriscomedy/">Instagram</a>
             </div>
+            <div class="hero-body">
+                <div>
+                    <p class="lead">Niagara Falls stand-up comedian bringing unhinged crowd work, experimental anti-comedy, and the absolute worst dad-life advice on the internet. No polished, network-safe special here — this is a running archive of raw Canadian indie comedy, filmed live and numbered one set at a time.</p>
+                    <p class="hero-producer">Ryan also <strong>produces and manages comedy shows in Niagara</strong>, including <span data-bind="produced">8</span> editions of the <a href="https://morrissecretshow.com/" target="_blank" rel="noopener">Morris Secret Show</a>, and builds the tools that run them. <a href="producer.html">Get a show at your venue</a>.</p>
+                </div>
+                <p class="hero-count">
+                    <span class="visitor-counter" data-bind="sets-padded" data-count-up>000154</span>
+                    <span>sets filmed, numbered and reviewed — the way a programmer ships code.</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="window window-wide" id="window-shorts" data-icon="phone">
+        <div class="title-bar"><span>GREATEST_HITS.EXE — Shorts</span></div>
+        <div class="content">
+            <h2>Start here: the greatest hits</h2>
+            <p class="muted">The most-watched moments, sixty seconds at a time — roasts, puppets, and crowd work going sideways.</p>
+            <div class="shorts-layout">
+                <div>
+                    <ul class="shorts-list" id="shorts-list" role="listbox" aria-label="Ryan Morris YouTube Shorts">
+                        <li><a href="https://www.youtube.com/@RyanMorrisComedy/shorts">Watch the Shorts feed on YouTube</a></li>
+                    </ul>
+                </div>
+                <div class="shorts-player">
+                    <h3 id="short-title">Shorts</h3>
+                    <div class="short-frame" id="short-frame"></div>
+                </div>
+            </div>
+            <p class="transport">
+                <a class="btn" href="https://www.youtube.com/@RyanMorrisComedy/shorts">All Shorts on YouTube</a>
+                <a class="btn" href="https://www.youtube.com/playlist?list=PLY2zp5JNUtbRCOnavzzDyXgah3_j7du-L">Shorts playlist</a>
+                <a class="btn" href="clips.html">Full set archive</a>
+            </p>
+            <div class="status-bar"><span class="status-field" id="shorts-status">Shorts</span></div>
         </div>
     </div>
 
@@ -176,7 +219,7 @@
                     <span class="tool-body">
                         <span class="tool-tag">Live show</span>
                         <span class="tool-name">Morris Secret Show</span>
-                        <span class="tool-pitch">A house party with a comedy show in it, in Niagara Falls. The address is a secret: DM @ryanmorriscomedy for it.</span>
+                        <span class="tool-pitch">A house party with a comedy show in it, in Niagara Falls. <span data-bind="produced">8</span> shows so far, up to <span data-bind="most-comics">19</span> comics a night. The address is a secret: DM @ryanmorriscomedy for it.</span>
                         <span class="tool-foot"><span class="tool-url">morrissecretshow.com</span><span class="tool-open" aria-hidden="true">Open ▸</span></span>
                     </span>
                 </a>
@@ -233,47 +276,23 @@
             </section>
 
             <p class="transport">
-                <a class="btn btn-primary" href="#window-booking">Talk to me about a show</a>
+                <a class="btn btn-primary" href="producer.html#window-booking">Get a show at your place</a>
+                <a class="btn" href="producer.html#window-log">Show log &amp; posters</a>
             </p>
             <div class="status-bar"><span class="status-field">5 object(s)</span><span class="status-field">Made in Niagara</span></div>
-        </div>
-    </div>
-
-    <div class="window window-wide" id="window-shorts" data-icon="phone">
-        <div class="title-bar"><span>GREATEST_HITS.EXE — Shorts</span></div>
-        <div class="content">
-            <h2>Start here: the greatest hits</h2>
-            <p class="muted">The most-watched moments, sixty seconds at a time — roasts, puppets, and crowd work going sideways.</p>
-            <div class="shorts-layout">
-                <div>
-                    <ul class="shorts-list" id="shorts-list" role="listbox" aria-label="Ryan Morris YouTube Shorts">
-                        <li><a href="https://www.youtube.com/@RyanMorrisComedy/shorts">Watch the Shorts feed on YouTube</a></li>
-                    </ul>
-                </div>
-                <div class="shorts-player">
-                    <h3 id="short-title">Shorts</h3>
-                    <div class="short-frame" id="short-frame"></div>
-                </div>
-            </div>
-            <p class="transport">
-                <a class="btn" href="https://www.youtube.com/@RyanMorrisComedy/shorts">All Shorts on YouTube</a>
-                <a class="btn" href="https://www.youtube.com/playlist?list=PLY2zp5JNUtbRCOnavzzDyXgah3_j7du-L">The Open Mic Survival Guide</a>
-                <a class="btn" href="clips.html">Full set archive</a>
-            </p>
-            <div class="status-bar"><span class="status-field" id="shorts-status">Shorts</span></div>
         </div>
     </div>
 
     <div class="window window-media" id="window-latest" data-icon="film" data-player="latest">
         <div class="title-bar"><span>MEDIA_PLAYER.EXE — LATEST</span></div>
         <div class="content">
-            <h2 data-slot="title">Latest: Set #139</h2>
+            <h2 data-slot="title">Latest: I Cut My Jeans Into Capris on Stage (#154)</h2>
             <div class="video-frame" data-slot="frame">
-                <a href="https://www.youtube.com/watch?v=Q7fhoz4e-TA">Watch set #139 on YouTube</a>
+                <a href="https://www.youtube.com/watch?v=oiBIpJ5s0O4">Watch set #154 on YouTube</a>
             </div>
             <div class="media-meta">
-                <span class="status-field" data-slot="meta">Set #139</span>
-                <span class="status-field" data-slot="length">Length 13:42</span>
+                <span class="status-field" data-slot="meta">Set #154 · Taps Apps &amp; Laughs</span>
+                <span class="status-field" data-slot="length">Length 8:59</span>
             </div>
             <p data-slot="notes" hidden></p>
             <p class="transport">
@@ -285,16 +304,17 @@
     <div class="window window-media" id="window-set" data-icon="film" data-player="featured">
         <div class="title-bar"><span>MEDIA_PLAYER.EXE — FEATURED</span></div>
         <div class="content">
-            <h2 data-slot="title">Featured: Fast-Talking Comedian Roasts French Immersion &amp; Cat Cafes (#131)</h2>
+            <h2 data-slot="title">Featured: I Won Best Physical Act at the Niagara Comedy Awards 2026</h2>
             <div class="video-frame" data-slot="frame">
-                <a href="https://www.youtube.com/watch?v=YdDSdbrCmnQ">Watch set #131 on YouTube</a>
+                <a href="https://www.youtube.com/watch?v=ZqImdPzczTc">Watch the award on YouTube</a>
             </div>
             <div class="media-meta">
-                <span class="status-field" data-slot="meta">Set #131 · Taps Apps &amp; Laughs</span>
-                <span class="status-field" data-slot="length">Length 10:01</span>
+                <span class="status-field" data-slot="meta">Spotlight Comedy Club</span>
+                <span class="status-field" data-slot="length">Length 3:27</span>
             </div>
             <p data-slot="notes" hidden></p>
-            <p class="transport"><a class="btn" href="clips.html?tag=dad">More dad-life sets</a></p>
+            <p class="transport"><a class="btn" href="clips.html?tag=characters">More characters</a>
+                <a class="btn" href="clips.html?tag=props">More props</a></p>
         </div>
     </div>
 
@@ -338,6 +358,11 @@
                     <span class="nav-label">Shows &amp; Tools</span>
                     <span class="nav-desc">Things I’ve made</span>
                 </a>
+                <a class="nav-tile" href="producer.html">
+                    <span class="nav-icon" data-icon="clipboard">📋</span>
+                    <span class="nav-label">Produce</span>
+                    <span class="nav-desc">Get a show</span>
+                </a>
                 <a class="nav-tile" href="#window-bookers">
                     <span class="nav-icon" data-icon="mail">📩</span>
                     <span class="nav-label">Booking</span>
@@ -379,7 +404,7 @@
                     <span class="nav-desc">Wallpaper &amp; CRT</span>
                 </button>
             </div>
-            <div class="status-bar"><span class="status-field">15 object(s)</span><span class="status-field">COMEDY.EXE</span></div>
+            <div class="status-bar"><span class="status-field">16 object(s)</span><span class="status-field">COMEDY.EXE</span></div>
         </div>
     </div>
 
@@ -423,14 +448,15 @@
         <div class="title-bar"><span>For Bookers — Properties</span></div>
         <div class="content">
             <h2>For bookers</h2>
-            <p>Crowd work that goes off the rails on purpose, dad-life rants, and props that should not be on a stage — with <span data-bind="sets">139</span> numbered sets on tape to prove it. Watch before you book:</p>
+            <p>Crowd work that goes off the rails on purpose, dad-life rants, and props that should not be on a stage — with <span data-bind="sets">154</span> numbered sets on tape to prove it. Watch before you book:</p>
             <ul class="fact-list">
-                <li><b>Club sets</b> <span><a href="clips.html?room=bomb">Bomb Comedy Tour / Laugh Lab</a> · <a href="clips.html?room=spotlight">Spotlight Comedy Club</a> · <a href="clips.html?room=taps">Taps Apps &amp; Laughs</a></span></li>
+                <li><b>Club sets</b> <span><a href="clips.html?room=bomb">Bomb Comedy Tour / Laugh Lab</a> · <a href="clips.html?room=spotlight">Spotlight Comedy Club</a> · <a href="clips.html?room=taps">Taps Apps &amp; Laughs</a> · <a href="clips.html?room=yuks">Yuk Yuk’s</a></span></li>
+                <li><b>Characters</b> <span><a href="clips.html?tag=characters">Tooth Fairy King, Buffalo Fan Bill, Doug Ford</a></span></li>
                 <li><b>Headlining</b> <span><a href="clips.html?set=100">16-minute headline spot</a> for set #100</span></li>
                 <li><b>Clean</b> <span><a href="clips.html?tag=clean">Family-friendly sets</a>, no swearing</span></li>
                 <li><b>Roasts</b> <span><a href="clips.html?tag=roast">Roast battles</a> at Spotlight and Rose City Comedy Collective</span></li>
                 <li><b>Online</b> <span><a href="clips.html?room=vr">VR shows</a> at Failed To Render VR</span></li>
-                <li><b>Producing</b> <span>Produces and manages comedy shows in Niagara, including the <a href="https://morrissecretshow.com/" target="_blank" rel="noopener">Morris Secret Show</a>. <a href="#window-booking">Ask about a show at your venue</a></span></li>
+                <li><b>Producing</b> <span>Produces and manages comedy shows in Niagara, including the <a href="https://morrissecretshow.com/" target="_blank" rel="noopener">Morris Secret Show</a>. <a href="producer.html">Get a show at your venue</a></span></li>
                 <li><b>Area</b> <span>Niagara Falls, St. Catharines, Hamilton, and the Buffalo corridor</span></li>
                 <li data-booking-fact="lengths" hidden><b>Set lengths</b> <span></span></li>
                 <li data-booking-fact="hosting" hidden><b>Hosting</b> <span></span></li>
@@ -449,8 +475,8 @@
         <div class="title-bar"><span>New Message — Booking</span></div>
         <div class="content">
             <h2>Bookings &amp; inquiries</h2>
-            <p>Booking Ryan for a set, or want a comedy show at your venue? Tell him the night, the room, and what you have in mind.</p>
-            <p class="muted">(No heckling through the contact form. It’s been tried.)</p>
+            <p>Booking Ryan for a set? Tell him the night, the room, and what you have in mind. Want a whole show at your venue? <a href="producer.html">Start here</a>.</p>
+            <p class="muted">(No heckling through the contact form. It’s been tried. <button type="button" class="linkish" data-heckle>Use the proper channel</button>.)</p>
             <form action="https://formspree.io/f/mdaanbzk" method="POST" data-booking>
                 <label for="name"><strong>Name/Club:</strong></label>
                 <input id="name" type="text" name="name" autocomplete="name" required>
@@ -473,6 +499,7 @@
             <a href="#window-shorts" class="active-app"><span class="app-ico" data-icon="phone" aria-hidden="true">📱</span><span class="app-label">Shorts</span></a>
             <a href="shows.html" class="active-app"><span class="app-ico" data-icon="calendar" aria-hidden="true">📅</span><span class="app-label">Shows</span></a>
             <a href="about.html" class="active-app"><span class="app-ico" data-icon="doc" aria-hidden="true">📰</span><span class="app-label">About</span></a>
+            <a href="producer.html" class="active-app"><span class="app-ico" data-icon="clipboard" aria-hidden="true">📋</span><span class="app-label">Produce</span></a>
             <a href="#window-booking" class="active-app"><span class="app-ico" data-icon="mail" aria-hidden="true">📩</span><span class="app-label">Booking</span></a>
         </div>
         <div class="system-tray" id="system-tray">
